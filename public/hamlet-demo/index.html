@@ -1,234 +1,456 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ee</head>eadf">
-  <meta name="description" content="Hamlet Restaurant & Tea Room. A global kitchen and a moment for tea. Explore the menus, plan your visit, and call to reserve.">
-  <title>Hamlet — Restaurant & Tea Room</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#eeeadf;--light:#f7f4ec;--ink:#202c26;--muted:#64675b;--gold:#96805a;--line:#c9c5b5;--wine:#743c38;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif;--gutter:clamp(22px,5vw,88px)}
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:110px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
-    body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.5' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
-    ::selection{background:var(--wine);color:var(--light)}
-    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}figure,p,h1,h2,h3{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}h2{font-size:clamp(52px,6.4vw,100px);line-height:.97;letter-spacing:-.045em}h2 em,h1 em{font-weight:400}p{line-height:1.9}a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:6px}section[id]{scroll-margin-top:25px}
-    .skip{position:fixed;top:12px;left:12px;z-index:100;background:var(--ink);color:white;padding:12px 20px;transform:translateY(-160%)}.skip:focus{transform:none}
-    .eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1.6}.muted{color:var(--muted)}.arrow{display:inline-block;font-family:Arial,sans-serif;font-size:20px;font-weight:400;transition:transform .25s}.text-link{display:inline-flex;align-items:center;justify-content:space-between;gap:35px;border-bottom:1px solid var(--gold);padding:12px 0;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}.text-link:hover .arrow{transform:translate(3px,-3px)}.button{display:inline-flex;align-items:center;justify-content:space-between;gap:35px;min-height:52px;padding:16px 23px;border:1px solid var(--ink);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}.button:hover{background:var(--ink);color:var(--light)}
-    .header{margin:0 var(--gutter);min-height:110px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:30px;position:relative;z-index:20}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:32px;height:43px;border:1px solid var(--gold);border-radius:50% 50% 0 0;display:grid;place-items:center;font:28px var(--serif);color:var(--gold)}.brand-name{font:38px/.85 var(--serif);letter-spacing:-.04em}.brand-name small{display:block;font:8px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-top:9px}.navigation{display:flex;align-items:center;gap:clamp(22px,3vw,48px)}.navigation>a:not(.button){font-size:10px;text-transform:uppercase;letter-spacing:.13em;padding:12px 0;position:relative}.navigation>a:not(.button)::after{content:"";position:absolute;bottom:6px;left:0;width:0;height:1px;background:var(--gold);transition:width .2s}.navigation>a:hover::after{width:100%}.navigation .button{min-height:43px;padding:12px 18px}.menu-toggle{display:none}
-    .hero{position:relative;margin:0 var(--gutter);padding-top:58px;display:grid;grid-template-columns:1.04fr 1fr;column-gap:4.5%;padding-bottom:45px}.hero-copy{padding:28px 0 70px;position:relative;z-index:2}.hero-kicker{display:flex;align-items:center;gap:17px}.hero-kicker::before{content:"";width:34px;height:1px;background:var(--gold)}h1{font-size:clamp(85px,10.1vw,158px);letter-spacing:-.06em;line-height:.82;margin:39px -100px 34px 0}h1 span{display:block}h1 em{color:var(--wine)}.hero-description{max-width:285px;font-size:13px;color:var(--muted);margin:0 0 26px 5px}.hero-copy>.text-link{margin-left:5px;min-width:190px}.hero-photo{position:relative;min-height:590px;margin-right:28px}.hero-photo::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--gold);z-index:-1}.hero-photo img{filter:brightness(.79) saturate(.67);object-position:48% center}.hero-photo figcaption{position:absolute;bottom:24px;left:24px;right:24px;color:#fff6e2;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.vertical-label{position:absolute;right:-38px;top:0;writing-mode:vertical-rl;font-size:9px;letter-spacing:.22em;text-transform:uppercase;display:flex;gap:18px;align-items:center}.vertical-label::after{content:"";height:90px;width:1px;background:var(--gold)}.seal{position:absolute;left:-48px;bottom:60px;width:94px;height:94px;border-radius:50%;background:var(--wine);color:#f4e9d4;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-12deg);border:1px solid var(--wine);box-shadow:inset 0 0 0 5px var(--wine),inset 0 0 0 6px #b98b73;gap:3px}.seal span{font:italic 37px/.9 var(--serif)}.seal small{font-size:7px;letter-spacing:.13em;text-transform:uppercase}.hero-bottom{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:38px;padding-top:20px;border-top:1px solid var(--line)}.live-status{display:flex;gap:10px;align-items:center;font-size:10px;letter-spacing:.04em}.status-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold)}.live-status[data-open="true"] .status-dot{background:#4b714d}.live-status[data-open="false"] .status-dot{background:var(--wine)}.hero-bottom>.eyebrow{font-size:9px}.scroll-note{font-size:9px;letter-spacing:.15em;text-transform:uppercase;display:flex;gap:20px;align-items:center}
-    .house{padding:110px var(--gutter) 120px;display:grid;grid-template-columns:.8fr 1fr;gap:12%;border-top:1px solid var(--line)}.house-photo{position:relative;align-self:start;margin:38px 0 0 25px}.house-photo .image{height:clamp(350px,37vw,550px);overflow:hidden}.house-photo img{filter:saturate(.6);object-position:50% 58%}.house-photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);z-index:-1}.image-caption{display:flex;justify-content:space-between;gap:15px;margin-top:18px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.house-copy .eyebrow{margin-bottom:28px}.house-copy h2{max-width:600px}.house-copy>p{max-width:370px;margin-top:30px;color:var(--muted);font-size:13px}.house-signature{margin-top:35px;display:flex;align-items:center;gap:18px}.house-signature::before{content:"";width:55px;height:1px;background:var(--gold)}.house-signature span{font:italic 26px var(--serif)}
-    .menus{padding:95px var(--gutter) 105px;background:var(--light);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:50px}.section-heading .eyebrow{margin-bottom:22px}.section-heading>p{max-width:285px;font-size:12px;color:var(--muted);padding-bottom:5px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.menu-card{position:relative;padding:39px 40px 28px;min-height:365px;display:flex;flex-direction:column;transition:background .3s;overflow:hidden}.menu-card::before{content:"";position:absolute;inset:9px;border:1px solid #a9977266;pointer-events:none}.menu-card::after{content:"";position:absolute;right:28px;top:24px;width:85px;height:160px;border:1px solid #a9977255;border-radius:100% 100% 0 0;transform:rotate(27deg);pointer-events:none}.menu-kitchen{background:var(--ink);color:var(--paper)}.menu-tea{background:#dfd8c5;color:var(--ink)}.menu-card:hover{background:#2f4035}.menu-tea:hover{background:#d4cbb4}.menu-card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.menu-card-top>span:first-child{font-size:9px;letter-spacing:.18em;text-transform:uppercase}.menu-card-top>span:last-child{font:italic 20px var(--serif);opacity:.65}.menu-card h3{font-size:clamp(48px,5.1vw,76px);letter-spacing:-.035em;margin-top:45px;line-height:1}.menu-card p{font-size:12px;opacity:.72;margin-top:12px;max-width:290px}.menu-card-bottom{margin-top:auto;padding-top:32px;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.15em;text-transform:uppercase}.menu-card-bottom .arrow{font-size:26px}.menu-card:hover .arrow{transform:translate(4px,-4px)}.menu-note{display:flex;justify-content:space-between;gap:20px;margin-top:24px;font-size:9px;color:var(--muted);letter-spacing:.07em}
-    .ritual{padding:115px var(--gutter);display:grid;grid-template-columns:1fr 1.1fr;gap:10%;align-items:center}.ritual-copy{padding:0 0 0 8%}.ritual-copy .eyebrow{margin-bottom:26px}.ritual-copy p{max-width:315px;color:var(--muted);font-size:13px;margin-top:28px}.ritual-copy .text-link{margin-top:26px;min-width:190px}.ritual-art{position:relative;margin:0 24px 30px 0}.ritual-art .image{height:490px;overflow:hidden;border-radius:48% 48% 0 0}.ritual-art img{filter:saturate(.6) brightness(.89)}.ritual-art::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--gold);border-radius:48% 48% 0 0;z-index:-1}.ritual-label{position:absolute;bottom:-30px;left:0;right:0;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.ritual-number{position:absolute;left:-48px;bottom:30px;background:var(--paper);width:95px;height:95px;border:1px solid var(--gold);display:grid;place-items:center;font:italic 48px var(--serif);border-radius:50%}
-    .visit{background:var(--ink);color:var(--paper);padding:85px var(--gutter) 0;position:relative;overflow:hidden}.visit::before{content:"";position:absolute;width:600px;height:600px;right:-260px;top:-220px;border:1px solid #a9977226;border-radius:50%;pointer-events:none}.visit-top{display:flex;justify-content:space-between;align-items:center;gap:25px;border-bottom:1px solid #eeeadf30;padding-bottom:25px}.visit-top .eyebrow{color:#c7b590}.visit-top .live-status{color:#ddd8c8}.visit-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12%;padding:65px 0 70px}.visit h2{font-size:clamp(65px,7vw,110px)}.visit-copy>p{font-size:12px;color:#c1c5b8;max-width:320px;margin-top:26px}.reserve-phone{display:inline-flex;align-items:center;gap:28px;font:clamp(28px,3.3vw,47px) var(--serif);border-bottom:1px solid var(--gold);padding-bottom:10px;margin-top:30px}.reserve-phone .arrow{font-size:25px}.visit-copy>small{display:block;color:#b6bcaf;font-size:9px;letter-spacing:.1em;margin-top:15px}.hours-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}.hours-heading .eyebrow{font-size:9px}.hours-heading>span{color:#bdbaa6;font-size:9px}table{width:100%;border-collapse:collapse;font-size:11px}caption{text-align:left;font-family:var(--serif);font-size:30px;margin-bottom:22px}th,td{padding:12px 0;border-bottom:1px solid #eeeadf24}th{text-align:left;font-weight:400}td{text-align:right;font-variant-numeric:tabular-nums;color:#d3d3c5}tr[data-day="Wed"] td{color:#c6a78c}tr.is-today th{color:#e4c99c}tr.is-today th::after{content:"Today";font-family:var(--sans);font-size:8px;letter-spacing:.1em;text-transform:uppercase;margin-left:12px;opacity:.8}.hours-foot{font-size:10px;color:#b6bcaf;margin-top:15px}.visit-links{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #eeeadf30}.visit-links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:25px 0;font-size:10px;letter-spacing:.07em}.visit-links a+a{border-left:1px solid #eeeadf30;padding-left:30px;margin-left:30px}.visit a:focus-visible{outline-color:#e4c99c}.visit-links a:hover .arrow{transform:translate(3px,-3px)}
-    .footer{padding:55px var(--gutter) 25px}.footer-main{display:flex;align-items:end;justify-content:space-between;gap:30px;padding-bottom:36px}.footer-wordmark{font:clamp(70px,11vw,160px)/.7 var(--serif);letter-spacing:-.065em}.footer-main>p{font-size:10px;text-transform:uppercase;letter-spacing:.15em;line-height:1.9;text-align:right}.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:start;justify-content:space-between;gap:30px;font-size:9px;color:var(--muted);line-height:1.8}.footer-bottom p{max-width:550px}.back-top{white-space:nowrap;text-transform:uppercase;letter-spacing:.1em}
-    .reveal-ready [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
-    @media(min-width:1600px){body{max-width:1800px;margin:auto}.hero-photo{min-height:720px}}
-    @media(max-width:1050px){.navigation{gap:20px}.navigation .button{display:none}.hero{column-gap:3%;padding-top:36px}.hero-photo{min-height:540px}.hero-copy{padding-top:40px}h1{font-size:clamp(83px,11.8vw,125px)}.hero-bottom>.eyebrow{display:none}.house{gap:9%;padding-top:85px;padding-bottom:85px}.house-copy h2{font-size:67px}.ritual{gap:9%}.ritual-art .image{height:420px}.visit-grid{gap:8%}.menu-card{padding:32px;min-height:350px}}
-    @media(max-width:760px){html{scroll-padding-top:30px}.header{min-height:90px;flex-wrap:wrap;gap:0}.brand-name{font-size:34px}.brand-mark{width:28px;height:37px}.menu-toggle:not([hidden]){display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);background:none;padding:12px 14px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.toggle-icon{width:16px;height:10px;position:relative;border-top:1px solid;border-bottom:1px solid}.menu-toggle[aria-expanded="true"] .toggle-icon{border:0}.menu-toggle[aria-expanded="true"] .toggle-icon::before,.menu-toggle[aria-expanded="true"] .toggle-icon::after{content:"";position:absolute;top:5px;left:0;width:16px;height:1px;background:currentColor;transform:rotate(45deg)}.menu-toggle[aria-expanded="true"] .toggle-icon::after{transform:rotate(-45deg)}.navigation{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:15px 0 20px}.navigation .button{display:none}.menu-ready .navigation{display:none}.menu-ready .navigation.is-open{display:flex}.menu-ready .navigation>a:not(.button){flex-basis:45%;font-family:var(--serif);font-size:30px;letter-spacing:-.02em;text-transform:none;border-bottom:1px solid var(--line);padding:12px 0}.menu-ready .navigation .button{display:inline-flex;margin-top:8px}.hero{padding-top:25px;grid-template-columns:1fr .85fr;gap:0 20px;padding-bottom:30px}.hero-copy{padding-top:20px;padding-bottom:30px}.hero-kicker{font-size:8px;letter-spacing:.12em;gap:9px}.hero-kicker::before{width:18px}h1{font-size:clamp(69px,13.4vw,102px);margin-top:30px;margin-bottom:25px;margin-right:-80px}.hero-photo{min-height:420px;margin-right:10px;align-self:stretch;margin-top:15px}.hero-photo::before{inset:8px -8px -8px 8px}.hero-photo figcaption{left:15px;right:15px;bottom:15px;font-size:7px;letter-spacing:.12em}.hero-photo figcaption span:last-child{display:none}.vertical-label{right:-24px;font-size:7px}.hero-description{font-size:11px;max-width:180px;margin-left:0}.hero-copy>.text-link{margin-left:0;min-width:0;font-size:9px;gap:20px}.seal{width:70px;height:70px;left:-30px;bottom:35px}.seal span{font-size:29px}.seal small{font-size:5px}.hero-bottom{margin-top:25px;align-items:start}.live-status{font-size:9px;line-height:1.7}.scroll-note{font-size:8px;gap:12px;white-space:nowrap}.house{padding-top:65px;padding-bottom:70px;grid-template-columns:.8fr 1fr;gap:8%}.house-photo{margin:35px 0 0 12px}.house-photo .image{height:345px}.house-photo::before{inset:-10px 10px 10px -10px}.house-copy h2{font-size:clamp(42px,7vw,58px)}.house-copy .eyebrow{font-size:8px;margin-bottom:20px}.house-copy>p{font-size:11px;margin-top:20px}.house-signature{gap:12px;margin-top:22px}.house-signature::before{width:25px}.house-signature span{font-size:21px}.image-caption{font-size:7px;line-height:1.6}.image-caption span:last-child{display:none}.menus{padding-top:65px;padding-bottom:65px}.section-heading{align-items:start;gap:25px;margin-bottom:30px}.section-heading h2{font-size:58px}.section-heading>p{max-width:200px;font-size:11px}.menu-grid{gap:16px}.menu-card{padding:27px;min-height:330px}.menu-card h3{font-size:49px}.menu-card p{font-size:11px}.menu-card::after{width:60px;height:115px;right:20px}.menu-card-top>span:first-child{font-size:8px}.menu-card-top>span:last-child{font-size:17px}.menu-card-bottom{font-size:8px}.menu-note{font-size:8px}.ritual{padding-top:80px;padding-bottom:85px;gap:10%}.ritual-copy{padding:0}.ritual h2{font-size:58px}.ritual-copy p{font-size:11px}.ritual-art{margin-right:5px}.ritual-art .image{height:350px}.ritual-number{width:65px;height:65px;left:-28px;font-size:35px}.ritual-label{font-size:7px;gap:15px}.visit{padding-top:55px}.visit-grid{padding:45px 0;gap:8%}.visit h2{font-size:68px}.visit-copy>p{font-size:11px}.reserve-phone{font-size:29px;gap:15px}.visit-links a{font-size:9px;letter-spacing:0}.visit-links a+a{margin-left:15px;padding-left:15px}.footer-bottom p{max-width:390px}}
-    @media(max-width:520px){.hero{grid-template-columns:1fr;padding-top:16px}.hero-copy{padding-top:17px;padding-bottom:35px}h1{font-size:clamp(88px,21vw,118px);margin:30px 0 25px;line-height:.8}h1 span:last-child{padding-left:12%}.hero-description{font-size:12px;max-width:270px;margin-left:13%}.hero-copy>.text-link{margin-left:13%;margin-top:0;min-width:185px}.hero-kicker{font-size:8px}.hero-photo{height:360px;min-height:0;margin:0 15px 0 0}.hero-photo img{object-position:center 60%}.hero-photo figcaption span:last-child{display:inline}.vertical-label{right:-28px}.seal{left:auto;right:17px;bottom:auto;top:-35px;width:77px;height:77px}.hero-bottom{margin-top:32px;gap:12px}.hero-bottom .live-status{max-width:240px}.scroll-note{font-size:7px;gap:8px}.house{grid-template-columns:1fr;padding-top:55px;padding-bottom:60px;gap:40px}.house-copy{grid-row:1}.house-copy h2{font-size:65px}.house-copy>p{max-width:330px;font-size:12px}.house-copy .eyebrow{font-size:9px}.house-photo{margin:0 0 0 12px;max-width:90%}.house-photo .image{height:340px}.image-caption{font-size:8px}.image-caption span:last-child{display:block}.section-heading{display:block}.section-heading h2{font-size:65px}.section-heading>p{max-width:280px;margin-top:22px;font-size:12px}.menu-grid{grid-template-columns:1fr;gap:22px}.menu-card{min-height:330px;padding:32px}.menu-card h3{font-size:65px;margin-top:35px}.menu-card p{font-size:12px}.menu-card-top>span:first-child{font-size:9px}.menu-card-top>span:last-child{font-size:20px}.menu-card-bottom{font-size:9px}.menu-note{display:block;line-height:1.9}.menu-note span{display:block}.ritual{grid-template-columns:1fr;gap:48px;padding-top:65px;padding-bottom:75px}.ritual-copy{padding-left:0}.ritual h2{font-size:70px}.ritual-copy p{font-size:12px}.ritual-art{width:82%;margin:0 0 25px auto}.ritual-art .image{height:360px}.ritual-label{font-size:8px}.ritual-number{width:80px;height:80px;left:-36px;font-size:42px}.visit-top{display:block;padding-bottom:20px}.visit-top .live-status{margin-top:15px}.visit-grid{grid-template-columns:1fr;gap:50px}.visit h2{font-size:80px}.visit-copy>p{font-size:12px}.reserve-phone{font-size:37px}.visit-copy>small{font-size:9px}.visit-links{grid-template-columns:1fr}.visit-links a{font-size:10px;padding:20px 0}.visit-links a+a{margin:0;padding:20px 0;border-left:0;border-top:1px solid #eeeadf30}.footer{padding-top:45px}.footer-main{align-items:start;gap:25px}.footer-wordmark{font-size:88px}.footer-main>p{font-size:8px}.footer-bottom{flex-wrap:wrap;gap:18px;font-size:8px}.footer-bottom p{max-width:none}.footer-bottom>span{order:3;flex-basis:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal-ready [data-reveal]{opacity:1;transform:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hamlet — Restaurant &amp; Tea Room · Imphal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ffffff;--cream:#f7f6f2;--green:#234d2c;--rose:#e05a7a;--ink:#1f2421;--muted:#5e6661;--line:rgba(31,36,33,.1);--serif:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);background-image:radial-gradient(rgba(35,77,44,.065) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:76px}
+  a{color:inherit;text-decoration:none}
+
+  /* ── Topbar (Bayleaf style) ── */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,64px);height:76px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;flex-direction:column}
+  .brand b{font-family:var(--serif);font-style:italic;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--green);line-height:1}
+  .brand span{font-family:var(--serif);font-style:italic;font-size:10.5px;letter-spacing:.06em;color:var(--rose);margin-top:2px}
+  .links{display:flex;gap:28px;height:100%;align-items:center;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+  .links a{height:100%;display:inline-flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  .links a.active,.links a:hover{color:var(--rose);border-bottom-color:var(--rose)}
+  .nav-actions{display:flex;gap:12px;align-items:center}
+  .btn-rose{border:1px solid rgba(224,90,122,.45);color:var(--rose);padding:9px 18px;font-size:12px;font-weight:500;border-radius:3px;transition:all .2s}
+  .btn-rose:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+  @media(max-width:900px){.links{display:none}}
+
+  /* ── Juicely style rounded card Hero ── */
+  .hero{position:relative;margin:10px 10px 0;min-height:76vh;border-radius:16px;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;padding:clamp(32px,5vw,64px);gap:32px;color:#fff;background:#1a4b6e}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,42,66,.68) 0%,rgba(14,42,66,.28) 55%,rgba(14,42,66,.45) 100%)}
+  .hero-left{position:relative;z-index:2;max-width:460px;text-align:left}
+  .hero-left h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.1;color:#fff}
+  .hero-feats{margin-top:28px;max-width:240px}
+  .hero-feats div{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.32);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.94)}
+  .hero-right{position:relative;z-index:2;max-width:380px;text-align:left}
+  .hero-right p{font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.94)}
+  .hero-pills{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .pill-solid{background:#fff;color:#1f2421;padding:11px 22px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill-outline{border:1px solid rgba(255,255,255,.75);color:#fff;padding:11px 22px;border-radius:999px;font-size:12px;font-weight:500}
+  @media(max-width:860px){.hero{flex-direction:column;min-height:68vh}}
+
+  /* ── 3-Column Feature Strip ── */
+  .strip{background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 8px 24px -16px rgba(0,0,0,.15)}
+  .strip-inner{max-width:1200px;margin:0 auto;padding:28px clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .feat{display:flex;align-items:center;gap:16px}
+  .feat-icon{width:46px;height:46px;border-radius:50%;border:1px solid rgba(35,77,44,.25);color:var(--green);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+  .feat span{font-family:var(--serif);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.35}
+  @media(max-width:820px){.strip-inner{grid-template-columns:1fr}}
+
+  /* ── Content Sections ── */
+  .wrap{max-width:1200px;margin:0 auto;padding:80px clamp(20px,5vw,64px)}
+  .sec-eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:10px}
+  .sec-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;color:var(--green);line-height:1.12}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:28px}
+  .about-grid p{color:var(--muted);font-size:15.5px}
+  .about-card{background:var(--cream);padding:32px;border-left:3px solid var(--green)}
+  .about-card blockquote{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--green);line-height:1.4}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+  .menu-band{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .menu-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:36px}
+  .tabs{display:flex;gap:12px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--green);padding:8px 16px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:3px}
+  .tab.active,.tab:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .dish{background:#fff;border:1px solid var(--line);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:6px}
+  .dish-left{display:flex;align-items:center;gap:16px}
+  .dish-thumb{width:76px;height:76px;border-radius:6px;object-fit:cover;flex-shrink:0}
+  .dish h3{font-family:var(--serif);font-size:21px;color:var(--green)}
+  .dish span.tag{display:inline-block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-left:8px}
+  .dish p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .dish-price{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--green);white-space:nowrap}
+  @media(max-width:760px){.menu-grid{grid-template-columns:1fr}}
+
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+  .why-card img{width:100%;aspect-ratio:4/4.6;object-fit:cover;display:block}
+  .why-banner{background:var(--green);color:#fff;padding:14px 12px;text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;min-height:66px;display:grid;place-items:center}
+  .why-card p{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.65}
+  @media(max-width:920px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.why-grid{grid-template-columns:1fr}}
+
+  .visit-card{position:relative;overflow:hidden;background:var(--green);color:#fff;border-radius:18px;padding:clamp(32px,5vw,56px);box-shadow:0 24px 50px -20px rgba(35,77,44,.38)}
+  .visit-card::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
+  .visit-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px;align-items:center}
+  .visit-grid h3{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:10px}
+  .visit-grid p{color:rgba(255,255,255,.88);font-size:14px}
+  .visit-card .sec-title{color:#fff}
+  .visit-card .btn-reserve{display:inline-block;margin-top:18px;background:#fff;color:var(--green);padding:12px 24px;border-radius:999px;font-size:12px;font-weight:600;transition:transform .2s}
+  .visit-card .btn-reserve:hover{transform:translateY(-2px)}
+  @media(max-width:820px){.visit-grid{grid-template-columns:1fr}}
+  .script{font-family:'Great Vibes',cursive;color:var(--rose);font-size:28px;font-weight:400}
+  .outlets{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;max-width:860px;margin:36px auto 0;text-align:center}
+  .outlet-img{aspect-ratio:16/10;overflow:hidden;border-radius:10px;box-shadow:0 16px 36px -18px rgba(0,0,0,.2)}
+  .outlet-img img{width:100%;height:100%;object-fit:cover}
+  .outlet .script{display:block;margin-top:12px}
+  @media(max-width:720px){.outlets{grid-template-columns:1fr}}
+
+  .bs-section{padding:20px 0 64px;padding-left:max(20px,calc((100vw - 1200px)/2 + clamp(20px,5vw,64px)))}
+  .bs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-right:clamp(20px,5vw,64px)}
+  .bs-arrows{display:flex;gap:10px}
+  .bs-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px;transition:all .2s}
+  .bs-btn.dark,.bs-btn:hover{background:#111722;color:#fff;border-color:#111722}
+  .bs-track{display:grid;grid-auto-flow:column;grid-auto-columns:22.5%;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:24px}
+  .bs-track::-webkit-scrollbar{display:none}
+  .bs-card{scroll-snap-align:start}
+  .bs-card:nth-child(even){margin-top:26px}
+  .bs-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
+  .bs-card h3{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);margin-top:12px}
+  .bs-card span{font-size:13px;color:var(--muted)}
+  @media(max-width:900px){.bs-track{grid-auto-columns:calc(50% - 9px)}}
+  @media(max-width:520px){.bs-track{grid-auto-columns:78%}}
+
+  .oval-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+  .oval-wrap{position:relative;width:min(360px,85vw);margin:0 auto}
+  .oval-floral{position:absolute;z-index:3;pointer-events:none;color:var(--rose);opacity:.65;width:130px;height:130px}
+  .oval-floral.tr{top:-18px;right:-26px}
+  .oval-floral.bl{bottom:-18px;left:-26px;transform:rotate(180deg)}
+  .oval-img{width:100%;aspect-ratio:3/4;border-radius:999px;overflow:hidden;border:6px solid var(--cream);outline:1px solid rgba(224,90,122,.35);outline-offset:6px;box-shadow:0 20px 44px -20px rgba(0,0,0,.22);position:relative;z-index:2}
+  .oval-img img{width:100%;height:100%;object-fit:cover}
+  .oval-copy ul{list-style:disc;padding-left:20px;margin:16px 0;color:var(--muted);display:grid;gap:8px;font-size:14.5px}
+  @media(max-width:820px){.oval-split{grid-template-columns:1fr}}
+
+  .mosaic{display:grid;gap:6px;margin-top:28px;overflow:hidden}
+  .mosaic-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .mosaic-row.offset{grid-template-columns:.5fr repeat(5,1fr) .5fr}
+  .mosaic img{width:100%;height:190px;object-fit:cover;display:block}
+  @media(max-width:820px){.mosaic-row,.mosaic-row.offset{grid-template-columns:repeat(3,1fr)}.mosaic img{height:130px}}
+
+  .site-footer{background:#f0ede6;border-top:1px solid var(--line);padding:56px clamp(20px,5vw,64px) 44px;color:var(--ink)}
+  .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr;gap:36px;text-align:center}
+  .footer-brand{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--green)}
+  .footer-sub{font-family:var(--serif);font-size:15px;color:var(--green);margin-bottom:14px}
+  .footer-col h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px}
+  .footer-col ul{list-style:none;display:grid;gap:8px;font-size:12.5px;color:var(--muted)}
+  .footer-col a:hover{color:var(--rose)}
+  .social-col{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .social-btn{width:34px;height:34px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;border-radius:2px}
+  .copyright{background:#18361f;color:#f7f6f2;padding:14px clamp(20px,5vw,64px);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+</style>
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <a class="brand" href="#top" aria-label="Hamlet home"><span class="brand-mark" aria-hidden="true">h.</span><span class="brand-name">hamlet<small>Restaurant &amp; Tea Room</small></span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span class="toggle-label">Menu</span><span class="toggle-icon" aria-hidden="true"></span></button>
-    <nav class="navigation" id="navigation" aria-label="Main navigation">
-      <a href="#house">The house</a><a href="#menus">The menus</a><a href="#hours">Our hours</a><a href="#visit">Find us</a><a class="button" href="tel:+919362882441">Reserve a table <span class="arrow" aria-hidden="true">↗</span></a>
+<body>
+  <header class="nav">
+    <a href="#" class="brand">
+      <b>hamlet</b>
+      <span>"Globally Inspired, Locally Rooted"</span>
+    </a>
+    <nav class="links">
+      <a href="#" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#contact">Contact Us</a>
     </nav>
+    <div class="nav-actions">
+      <a href="#contact" class="btn-rose">Book A Table</a>
+      <a href="#menu" class="btn-rose">Order Now</a>
+    </div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow hero-kicker">A global kitchen. A moment for tea.</p>
-        <h1 id="hero-title"><span>A little</span><span>out of</span><span>the <em>ordinary.</em></span></h1>
-        <p class="hero-description">For long lunches, slow afternoons, and the lovely possibility of another cup.</p>
-        <a class="text-link" href="#menus">Discover the menus <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Conceptual restaurant interior with warm wood, generous windows and softly lit tables" width="1000" height="1300" fetchpriority="high">
-        <div class="vertical-label" aria-hidden="true">The art of taking your time</div>
-        <div class="seal" aria-hidden="true"><small>Good company</small><span>h.</span><small>Slow moments</small></div>
-        <figcaption><span>An invitation to linger</span><span>Hamlet / 01</span></figcaption>
-      </figure>
-      <div class="hero-bottom">
-        <div class="live-status" data-status role="status"><span class="status-dot" aria-hidden="true"></span><span data-status-text>1:00–8:30 PM IST · Closed Wednesdays</span></div>
-        <span class="eyebrow">Restaurant &amp; Tea Room</span>
-        <a class="scroll-note" href="#house">A little further <span class="arrow" aria-hidden="true">↓</span></a>
-      </div>
-    </section>
 
-    <section class="house" id="house" aria-labelledby="house-title">
-      <figure class="house-photo" data-reveal>
-        <div class="image"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Conceptual dining scene with a carefully laid table and warm candlelight" width="800" height="1000" loading="lazy"></div>
-        <figcaption class="image-caption"><span>At the table, together.</span><span>A study in atmosphere</span></figcaption>
-      </figure>
-      <div class="house-copy" data-reveal>
-        <p class="eyebrow">01 / The spirit of the house</p>
-        <h2 id="house-title">Some places<br>are made<br>for <em>staying.</em></h2>
-        <p>A table, a conversation, something good to eat. Hamlet brings a global kitchen and a tea room into the same unhurried afternoon.</p>
-        <p>Come for lunch. Make time for tea. Leave a little room in the day for no particular plan.</p>
-        <div class="house-signature"><span>With warmth, Hamlet</span></div>
+  <section class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=85" alt="Artisanal wood-fired pizza at Hamlet">
+    <div class="hero-left">
+      <h1>Freshness Served!<br>Crafted Teas &amp;<br>Global Plates</h1>
+      <div class="hero-feats">
+        <div>100% Single-Estate Teas</div>
+        <div>Baked Fresh Every Morning</div>
+        <div>Globally Inspired, Locally Rooted</div>
       </div>
-    </section>
+    </div>
+    <div class="hero-right">
+      <p>From handcrafted signature drinks to refreshing coolers and comforting café favourites, discover flavours made fresh.</p>
+      <div class="hero-pills">
+        <a href="#menu" class="pill-solid">Explore Menu</a>
+        <a href="#about" class="pill-outline">Explore Our Story</a>
+      </div>
+    </div>
+  </section>
 
-    <section class="menus" id="menus" aria-labelledby="menus-title">
-      <div class="section-heading" data-reveal>
-        <div><p class="eyebrow">02 / Something to look forward to</p><h2 id="menus-title">A matter of <em>taste.</em></h2></div>
-        <p>Follow your appetite. Or let the afternoon begin with a cup. Explore our menus before you settle in.</p>
+  <div class="strip">
+    <div class="strip-inner">
+      <div class="feat">
+        <div class="feat-icon">&#127869;</div>
+        <span>Experience the taste of perfection</span>
       </div>
-      <div class="menu-grid">
-        <a class="menu-card menu-kitchen" data-reveal href="https://anyflip.com/bookcase/opiuu" target="_blank" rel="noopener noreferrer" aria-label="Explore the kitchen menu in the digital menu collection (opens in a new tab)">
-          <div class="menu-card-top"><span>Hamlet / Restaurant</span><span>No. 01</span></div>
-          <h3>The global<br><em>kitchen.</em></h3><p>For the table. For the conversation.<br>For whatever you’re in the mood for.</p>
-          <span class="menu-card-bottom">Explore the kitchen menu <span class="arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="menu-card menu-tea" data-reveal href="https://anyflip.com/bookcase/opiuu" target="_blank" rel="noopener noreferrer" aria-label="Explore the tea room menu in the digital menu collection (opens in a new tab)">
-          <div class="menu-card-top"><span>Hamlet / Tea Room</span><span>No. 02</span></div>
-          <h3>The slower<br><em>ritual.</em></h3><p>A pause in the day.<br>A reason to stay a little longer.</p>
-          <span class="menu-card-bottom">Explore the tea room menu <span class="arrow" aria-hidden="true">↗</span></span>
-        </a>
+      <div class="feat">
+        <div class="feat-icon">&#127811;</div>
+        <span>Fresh &amp; healthy</span>
       </div>
-      <p class="menu-note"><span>Both menus open our digital menu collection in a new tab.</span><span>Take your time. There’s no hurry.</span></p>
-    </section>
+      <div class="feat">
+        <div class="feat-icon">&#9851;</div>
+        <span>Green, eco-friendly, sustainable</span>
+      </div>
+    </div>
+  </div>
 
-    <section class="ritual" aria-labelledby="ritual-title">
-      <div class="ritual-copy" data-reveal>
-        <p class="eyebrow">03 / The afternoon, reimagined</p>
-        <h2 id="ritual-title">Less rush.<br>More <em>ritual.</em></h2>
-        <p>Let the conversation wander. Let the cup grow warm in your hands. There is a quiet kind of pleasure in doing just one thing at a time.</p>
-        <p>Our invitation is simple: make a little space for tea.</p>
-        <a class="text-link" href="https://anyflip.com/bookcase/opiuu" target="_blank" rel="noopener noreferrer" aria-label="Browse the tea menu (opens in a new tab)">A moment for tea <span class="arrow" aria-hidden="true">↗</span></a>
+  <section class="wrap" id="about">
+    <h2 class="sec-title" style="text-align:center;text-transform:uppercase;letter-spacing:.04em">Hamlet Café Spaces</h2>
+    <div class="outlets">
+      <div class="outlet">
+        <div class="outlet-img"><img src="/images/hamlet/space-2.webp" alt="The Glasshouse at Hamlet"></div>
+        <span class="script">The Glasshouse</span>
       </div>
-      <figure class="ritual-art" data-reveal>
-        <div class="image"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Conceptual still life of tea in a ceramic cup, seen from above" width="800" height="1000" loading="lazy"></div>
-        <span class="ritual-number" aria-hidden="true">茶</span>
-        <figcaption class="ritual-label"><span>The pleasure of a pause</span><span>Tea / Still life</span></figcaption>
-      </figure>
-    </section>
+      <div class="outlet">
+        <div class="outlet-img"><img src="/images/hamlet/space-1.webp" alt="The Tea Library at Hamlet"></div>
+        <span class="script">The Tea Library</span>
+      </div>
+    </div>
+  </section>
 
-    <section class="visit" id="visit" aria-labelledby="visit-title">
-      <div class="visit-top"><p class="eyebrow">04 / There’s a place for you here</p><div class="live-status" data-status role="status"><span class="status-dot" aria-hidden="true"></span><span data-status-text>1:00–8:30 PM IST · Closed Wednesdays</span></div></div>
+  <section class="bs-section">
+    <div class="bs-head">
+      <h2 class="sec-title">Best Sellers</h2>
+      <div class="bs-arrows">
+        <button class="bs-btn" type="button" onclick="document.getElementById('bsTrack').scrollBy({left:-320,behavior:'smooth'})" aria-label="Previous">&larr;</button>
+        <button class="bs-btn dark" type="button" onclick="document.getElementById('bsTrack').scrollBy({left:320,behavior:'smooth'})" aria-label="Next">&rarr;</button>
+      </div>
+    </div>
+    <div class="bs-track" id="bsTrack">
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Iced Mocha Bliss"><h3>Iced Mocha Bliss</h3><span>₹260</span></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" alt="Signature Matcha Latte"><h3>Signature Matcha Latte</h3><span>₹280</span></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=80" alt="Strawberry Milk Frappe"><h3>Strawberry Milk Frappe</h3><span>₹290</span></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Citrus Mint Cooler"><h3>Citrus Mint Cooler</h3><span>₹240</span></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" alt="Iced Hibiscus Tea"><h3>Iced Hibiscus Tea</h3><span>₹250</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:20px">
+    <div class="oval-split">
+      <div class="oval-wrap">
+        <svg class="oval-floral tr" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 92 C42 64, 68 42, 98 20"/>
+          <path d="M44 66 C34 52, 36 38, 48 32 C52 44, 50 56, 44 66Z" fill="currentColor" fill-opacity=".12"/>
+          <path d="M64 48 C78 52, 90 46, 94 34 C82 32, 70 38, 64 48Z" fill="currentColor" fill-opacity=".12"/>
+          <path d="M28 82 C16 74, 14 60, 22 52 C30 60, 32 72, 28 82Z" fill="currentColor" fill-opacity=".12"/>
+          <circle cx="100" cy="18" r="3" fill="currentColor"/>
+          <circle cx="58" cy="24" r="2.2" fill="currentColor"/>
+        </svg>
+        <svg class="oval-floral bl" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 92 C42 64, 68 42, 98 20"/>
+          <path d="M44 66 C34 52, 36 38, 48 32 C52 44, 50 56, 44 66Z" fill="currentColor" fill-opacity=".12"/>
+          <path d="M64 48 C78 52, 90 46, 94 34 C82 32, 70 38, 64 48Z" fill="currentColor" fill-opacity=".12"/>
+          <path d="M28 82 C16 74, 14 60, 22 52 C30 60, 32 72, 28 82Z" fill="currentColor" fill-opacity=".12"/>
+          <circle cx="100" cy="18" r="3" fill="currentColor"/>
+          <circle cx="58" cy="24" r="2.2" fill="currentColor"/>
+        </svg>
+        <div class="oval-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Fresh seasonal salad bowl at Hamlet"></div>
+      </div>
+      <div class="oval-copy">
+        <h2 class="sec-title" style="text-transform:uppercase">Fresh, Artisanal &amp;<br>Thoughtfully Made</h2>
+        <p style="margin-top:16px;color:var(--muted)">Good food should never leave anyone at the table wondering what they can eat. At Hamlet, our kitchen brings together comforting favourites, global flavours, and 40+ loose-leaf teas.</p>
+        <ul>
+          <li><b>For the food explorers:</b> All-day brunch, handmade pasta, and wood-roasted mains.</li>
+          <li><b>For tea lovers:</b> Single-estate Darjeeling, Assam, and Manipur wild-herb infusions.</li>
+          <li><b>For slow afternoons:</b> Warm scones, clotted cream, and laminated pastries baked at 7 AM.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:48px 0 64px;text-align:center">
+    <h2 class="sec-title" style="text-transform:uppercase">Our Story Through Plates &amp; Moments</h2>
+    <div class="script">Hamlet Tea Room</div>
+    <div class="mosaic">
+      <div class="mosaic-row">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Gourmet brunch platter">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Artisanal café table">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Wood-fired flatbread">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Latte art & pour-over">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80" alt="Fresh garden bowl">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80" alt="Warm pancakes & honey">
+      </div>
+      <div class="mosaic-row offset">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Morning pastries">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80" alt="Handmade pasta">
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" alt="Afternoon tea service">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Seasonal greens">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Specialty espresso">
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=600&q=80" alt="Artisanal brioche">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=80" alt="Avocado toast">
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-band" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <div class="sec-eyebrow">Our Menu</div>
+          <h2 class="sec-title">Fresh from the kitchen</h2>
+        </div>
+        <div class="tabs">
+          <button class="tab active" onclick="filterMenu('all', this)">All</button>
+          <button class="tab" onclick="filterMenu('brunch', this)">Brunch</button>
+          <button class="tab" onclick="filterMenu('kitchen', this)">Global Kitchen</button>
+          <button class="tab" onclick="filterMenu('tea', this)">Tea &amp; Bakery</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <div class="dish" data-cat="brunch"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=300&q=80" alt="Poached Eggs on Brioche"><div><h3>Poached Eggs on Brioche <span class="tag">Brunch</span></h3><p>Brown-butter hollandaise, chives, and crisp cured greens.</p></div></div><span class="dish-price">₹380</span></div>
+        <div class="dish" data-cat="brunch"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80" alt="Smoked Trout Tartine"><div><h3>Smoked Trout Tartine <span class="tag">Sourdough</span></h3><p>Whipped mascarpone, capers, pickled shallots, and dill oil.</p></div></div><span class="dish-price">₹440</span></div>
+        <div class="dish" data-cat="brunch"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=300&q=80" alt="Ricotta Hotcakes"><div><h3>Ricotta Hotcakes <span class="tag">Brunch</span></h3><p>Wildforest honeycomb butter, roasted figs, and toasted hazelnuts.</p></div></div><span class="dish-price">₹360</span></div>
+        <div class="dish" data-cat="brunch"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80" alt="Avocado & Herb Bowl"><div><h3>Avocado &amp; Herb Bowl <span class="tag">Vegan</span></h3><p>Quinoa, charred corn, pomegranate, and lemon-tahini dressing.</p></div></div><span class="dish-price">₹390</span></div>
+
+        <div class="dish" data-cat="kitchen"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=300&q=80" alt="Handmade Tagliatelle"><div><h3>Handmade Tagliatelle <span class="tag">Pasta</span></h3><p>Wild mushroom ragù, aged parmesan, and thyme butter.</p></div></div><span class="dish-price">₹520</span></div>
+        <div class="dish" data-cat="kitchen"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=80" alt="Wood-Roasted Chicken"><div><h3>Wood-Roasted Chicken <span class="tag">Main</span></h3><p>Tarragon jus, charred baby potatoes, and seasonal greens.</p></div></div><span class="dish-price">₹640</span></div>
+        <div class="dish" data-cat="kitchen"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80" alt="Truffle Mushroom Flatbread"><div><h3>Truffle Flatbread <span class="tag">Wood-Fired</span></h3><p>Caramelised onions, gruyère, rosemary, and black truffle oil.</p></div></div><span class="dish-price">₹480</span></div>
+        <div class="dish" data-cat="kitchen"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=300&q=80" alt="Brioche Smash Burger"><div><h3>Herb-Crusted Brioche <span class="tag">Kitchen</span></h3><p>Aged cheddar, house pickled relish, and rosemary sea-salt fries.</p></div></div><span class="dish-price">₹510</span></div>
+
+        <div class="dish" data-cat="tea"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80" alt="Darjeeling First Flush"><div><h3>Darjeeling First Flush <span class="tag">Tea Room</span></h3><p>Floral, brisk spring harvest steeped tableside in porcelain.</p></div></div><span class="dish-price">₹320</span></div>
+        <div class="dish" data-cat="tea"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300&q=80" alt="Almond Croissant"><div><h3>Almond Croissant <span class="tag">Bakery</span></h3><p>Twice-baked butter pastry filled with toasted almond frangipane.</p></div></div><span class="dish-price">₹240</span></div>
+        <div class="dish" data-cat="tea"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300&q=80" alt="Single-Origin Flat White"><div><h3>Single-Origin Flat White <span class="tag">Espresso</span></h3><p>Double ristretto with velvety microfoam, roasted in small batches.</p></div></div><span class="dish-price">₹220</span></div>
+        <div class="dish" data-cat="tea"><div class="dish-left"><img class="dish-thumb" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80" alt="Warm Scones & Cream"><div><h3>Warm Scones &amp; Cream <span class="tag">Tea Service</span></h3><p>Served with house strawberry preserve and clotted cream.</p></div></div><span class="dish-price">₹340</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sec-title" style="text-align:center;text-transform:uppercase">Why Hamlet?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" alt="Single-estate loose leaf tea">
+        <div class="why-banner">40+ Single-Estate<br>Loose-Leaf Teas</div>
+        <p>Darjeeling first flush, Assam orthodox, and Manipur wild-herb infusions steeped tableside in porcelain.</p>
+      </div>
+      <div class="why-card">
+        <img src="/images/hamlet/space-2.webp" alt="Hamlet sunlit dining room">
+        <div class="why-banner">Imphal's Most Loved<br>Tea Room Experience</div>
+        <p>Warm architecture, brass screens, and sunlit tables designed for unhurried conversations.</p>
+      </div>
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Freshly baked viennoiserie">
+        <div class="why-banner">Freshly Baked<br>Every Morning at 7 AM</div>
+        <p>Butter croissants, warm scones, and seasonal tarts laminated and baked in-house daily.</p>
+      </div>
+      <div class="why-card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Global kitchen plates">
+        <div class="why-banner">Globally Inspired,<br>Locally Rooted</div>
+        <p>All-day brunch, handmade pasta, and wood-roasted mains crafted with fresh local produce.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="visit-card">
       <div class="visit-grid">
-        <div class="visit-copy" data-reveal>
-          <h2 id="visit-title">Shall we<br>save you<br><em>a seat?</em></h2>
-          <p>Good afternoons begin with a simple plan. Call us to ask about a table and arrange your visit.</p>
-          <a class="reserve-phone" href="tel:+919362882441" aria-label="Call Hamlet at +91 93628 82441">+91 93628 82441 <span class="arrow" aria-hidden="true">↗</span></a>
-          <small>For reservations &amp; enquiries · Call during opening hours</small>
+        <div>
+          <h3>Book A Table</h3>
+          <h2 class="sec-title" style="font-size:2.3rem">Visit Hamlet</h2>
+          <a href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" class="btn-reserve">Reserve on WhatsApp</a>
         </div>
-        <div class="hours" id="hours" data-reveal>
-          <div class="hours-heading"><h3 class="eyebrow">The weekly rhythm</h3><span>All times IST</span></div>
-          <table>
-            <caption>Come by, stay a while.</caption>
-            <tbody>
-              <tr data-day="Mon"><th scope="row">Monday</th><td>1:00 PM — 8:30 PM</td></tr>
-              <tr data-day="Tue"><th scope="row">Tuesday</th><td>1:00 PM — 8:30 PM</td></tr>
-              <tr data-day="Wed"><th scope="row">Wednesday</th><td>Closed for the day</td></tr>
-              <tr data-day="Thu"><th scope="row">Thursday</th><td>1:00 PM — 8:30 PM</td></tr>
-              <tr data-day="Fri"><th scope="row">Friday</th><td>1:00 PM — 8:30 PM</td></tr>
-              <tr data-day="Sat"><th scope="row">Saturday</th><td>1:00 PM — 8:30 PM</td></tr>
-              <tr data-day="Sun"><th scope="row">Sunday</th><td>1:00 PM — 8:30 PM</td></tr>
-            </tbody>
-          </table>
-          <p class="hours-foot">A little pause of our own, every Wednesday.</p>
+        <div>
+          <h3>Hours</h3>
+          <p>Monday – Sunday<br>10:30 AM – 8:30 PM IST<br>Afternoon Tea · 3:00 – 6:30 PM</p>
+        </div>
+        <div>
+          <h3>Location</h3>
+          <p>Hamlet Restaurant &amp; Tea Room<br>Imphal, Manipur</p>
         </div>
       </div>
-      <div class="visit-links">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Hamlet+Restaurant+%26+Tea+Room" target="_blank" rel="noopener noreferrer" aria-label="Find Hamlet on Google Maps (opens in a new tab)">Find us on the map <span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="https://instagram.com/hamletbyharvest" target="_blank" rel="noopener noreferrer" aria-label="Visit @hamletbyharvest on Instagram (opens in a new tab)">@hamletbyharvest <span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="#menus">One more look at the menus <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">HAMLET</div>
+        <div class="footer-sub">Restaurant &amp; Tea Room</div>
+        <div style="border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)">
+          <strong style="color:var(--ink);display:block;margin-bottom:6px">Contact</strong>
+          Call: +91-87877 02911<br>
+          Email: hello@hamletimphal.in
+        </div>
       </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="footer-main"><a class="footer-wordmark" href="#top" aria-label="Hamlet, back to top">hamlet.</a><p>A global kitchen.<br>A tea room.<br>A little out of the ordinary.</p></div>
-    <div class="footer-bottom"><span>© <span id="year">2026</span> Hamlet Restaurant &amp; Tea Room</span><p>Conceptual photography via Unsplash; images express the mood of this design and do not depict Hamlet’s actual space, food, or tea service.</p><a class="back-top" href="#top">Back to the beginning ↑</a></div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#contact">Book A Table</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Policies</h4>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Reservation Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us:</h4>
+        <div class="social-col">
+          <a class="social-btn" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="social-btn" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a class="social-btn" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </footer>
+  <div class="copyright">
+    <span>&copy; 2026 Hamlet Restaurant &amp; Tea Room · Imphal</span>
+    <span>Built by Mabbelle Studios</span>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+  </a>
+
   <script>
-    (() => {
-      'use strict';
-      const toggle = document.querySelector('.menu-toggle');
-      const navigation = document.getElementById('navigation');
-      const mobile = window.matchMedia('(max-width: 760px)');
-      function setMenu(open, returnFocus = false) {
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.querySelector('.toggle-label').textContent = open ? 'Close' : 'Menu';
-        navigation.classList.toggle('is-open', open);
-        if (returnFocus) toggle.focus();
-      }
-      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-      navigation.addEventListener('click', event => {
-        if (event.target.closest('a')) setMenu(false);
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#menuGrid .dish').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'flex' : 'none';
       });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setMenu(false, true);
-      });
-      document.addEventListener('click', event => {
-        if (!event.target.closest('.header') && toggle.getAttribute('aria-expanded') === 'true') setMenu(false);
-      });
-      document.querySelector('.header').addEventListener('focusout', event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
-      });
-      mobile.addEventListener('change', () => setMenu(false));
-      toggle.hidden = false;
-      document.documentElement.classList.add('menu-ready');
+    }
 
-      const clock = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      });
-      function getOpeningState(date) {
-        const parts = Object.fromEntries(clock.formatToParts(date).filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
-        const minutes = Number(parts.hour) * 60 + Number(parts.minute);
-        const day = parts.weekday;
-        const open = day !== 'Wed' && minutes >= 780 && minutes < 1230;
-        let text;
-        if (open) text = 'Open now · Until 8:30 PM IST';
-        else if (day === 'Wed') text = 'Closed today · Opens Thursday at 1 PM IST';
-        else if (minutes < 780) text = 'A little later · Opens today at 1 PM IST';
-        else if (day === 'Tue') text = 'Closed now · Opens Thursday at 1 PM IST';
-        else text = 'Closed now · Opens tomorrow at 1 PM IST';
-        return { day, open, text };
-      }
-      function updateStatus() {
-        const state = getOpeningState(new Date());
-        document.querySelectorAll('[data-status]').forEach(element => {
-          element.dataset.open = String(state.open);
-          const text = element.querySelector('[data-status-text]');
-          if (text.textContent !== state.text) text.textContent = state.text;
-        });
-        document.querySelectorAll('[data-day]').forEach(row => row.classList.toggle('is-today', row.dataset.day === state.day));
-      }
-      updateStatus();
-      window.setInterval(updateStatus, 30000);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) updateStatus(); });
-      document.getElementById('year').textContent = new Date().getFullYear();
+    const navLinks = Array.from(document.querySelectorAll('.links a'));
+    const sections = ['about', 'menu', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
 
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if ('IntersectionObserver' in window && !motion.matches) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
-        document.documentElement.classList.add('reveal-ready');
-        motion.addEventListener('change', event => {
-          if (event.matches) {
-            document.documentElement.classList.remove('reveal-ready');
-            observer.disconnect();
-          }
-        });
+    function setActiveNav(hash) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === hash);
+      });
+    }
+
+    navLinks.forEach(a => {
+      a.addEventListener('click', () => setActiveNav(a.getAttribute('href')));
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 140;
+      let current = '#';
+      for (const sec of sections) {
+        if (y >= sec.offsetTop) current = '#' + sec.id;
       }
-    })();
+      setActiveNav(current);
+    }, { passive: true });
   </script>
 </body>
 </html>

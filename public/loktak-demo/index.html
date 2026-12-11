@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loktak Estates — homes and land in Manipur</title>
+<meta name="description" content="Fourteen homes and six plots around Loktak, Manipur. Boundary walked, papers in hand, viewings most mornings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f7f5f0;
+    --white:#fdfcfa;
+    --ink:#171a17;
+    --body:#4a4f4a;
+    --faint:#8a8f88;
+    --rule:#ded9cd;
+    --pine:#1f3a32;
+    --serif:'Newsreader',Georgia,serif;
+    --sans:'Archivo',system-ui,sans-serif;
+    --pad:clamp(20px,4.8vw,88px);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,figure{margin:0;padding:0}
+  ul{list-style:none}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%}
+  .eyebrow{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .serif{font-family:var(--serif);font-weight:300;letter-spacing:-.018em}
+  ::selection{background:var(--pine);color:var(--ivory)}
+
+  /* ── header ───────────────────────────────────────────── */
+  .top{position:absolute;inset:0 0 auto 0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:20px var(--pad);color:#fff}
+  .wordmark{font-family:var(--serif);font-size:1.32rem;letter-spacing:.01em}
+  .wordmark small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;opacity:.75;margin-top:2px}
+  .top nav{display:flex;gap:30px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+  .top nav a:hover{color:#fff}
+  .top .tel{justify-self:end;font-size:12.5px;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+  .top .tel:hover{border-color:#fff}
+  @media(max-width:820px){.top nav{display:none}.top{grid-template-columns:1fr auto}}
+
+  /* ── hero ─────────────────────────────────────────────── */
+  .hero{position:relative;min-height:min(88vh,760px);display:grid;place-items:center;text-align:center;color:#fff;isolation:isolate;overflow:hidden}
+  .hero img{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,20,17,.52),rgba(11,20,17,.28) 42%,rgba(11,20,17,.66))}
+  .hero-inner{padding:120px var(--pad) 96px;max-width:840px}
+  .hero .eyebrow{color:rgba(255,255,255,.78)}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.5rem,6.4vw,5.1rem);line-height:.98;letter-spacing:-.025em;margin:18px auto 0}
+  .hero p{max-width:44ch;margin:22px auto 0;color:rgba(255,255,255,.86);font-size:15.5px;line-height:1.65}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border:1px solid transparent;transition:background .22s,color .22s,border-color .22s}
+  .btn.solid{background:var(--white);color:var(--ink)}
+  .btn.solid:hover{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .btn.line{color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn.line:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .hero-credit{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;display:flex;justify-content:space-between;gap:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+  @media(max-width:620px){.hero{min-height:78vh}.hero-credit{font-size:9px}}
+
+  /* ── fact strip ───────────────────────────────────────── */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);background:var(--white)}
+  .strip div{padding:22px var(--pad);text-align:center;border-right:1px solid var(--rule)}
+  .strip div:last-child{border-right:0}
+  .strip b{display:block;font-family:var(--serif);font-size:1.42rem;font-weight:400;letter-spacing:-.01em}
+  .strip span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  @media(max-width:700px){.strip{grid-template-columns:1fr}.strip div{border-right:0;border-bottom:1px solid var(--rule)}.strip div:last-child{border-bottom:0}}
+
+  /* ── sections ─────────────────────────────────────────── */
+  section{padding:clamp(56px,8vw,120px) var(--pad)}
+  .centre{text-align:center;max-width:640px;margin:0 auto}
+  .centre h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.06;letter-spacing:-.022em;margin-top:14px}
+  .centre p{margin:16px auto 0;max-width:46ch;color:var(--body);font-size:15px}
+
+  /* ── homes ────────────────────────────────────────────── */
+  .homes{margin-top:clamp(34px,5vw,58px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px)}
+  .home{background:var(--white);border:1px solid var(--rule);display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
+  .home:hover{transform:translateY(-3px);box-shadow:0 18px 40px -30px rgba(23,26,23,.6)}
+  .home figure{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e8e4da}
+  .home figure img{height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .home:hover figure img{transform:scale(1.035)}
+  .home .flag{position:absolute;left:12px;top:12px;background:rgba(253,252,250,.94);padding:5px 9px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--pine)}
+  .home .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .home .price{font-family:var(--serif);font-size:1.3rem;font-weight:400;letter-spacing:-.01em}
+  .home h3{font-size:13.5px;font-weight:500;letter-spacing:.01em}
+  .home .meta{font-size:12px;color:var(--faint)}
+  .home .specs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--body)}
+  .home .book{margin-top:14px;display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--pine)}
+  .home .book::after{content:"→";transition:transform .25s}
+  .home:hover .book::after{transform:translateX(3px)}
+  @media(max-width:940px){.homes{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.homes{grid-template-columns:1fr}}
+
+  /* ── land ─────────────────────────────────────────────── */
+  .land{border-top:1px solid var(--rule)}
+  .land-list{max-width:820px;margin:clamp(30px,4vw,46px) auto 0;border-top:1px solid var(--rule)}
+  .land-row{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:6px 26px;padding:16px 2px;border-bottom:1px solid var(--rule)}
+  .land-row .name{font-size:14px;font-weight:500}
+  .land-row .size{font-size:12px;color:var(--faint);grid-column:1;grid-row:2}
+  .land-row .price{font-family:var(--serif);font-size:1.12rem;color:var(--pine);grid-column:3;grid-row:1/3;align-self:center}
+  .land-row .state{grid-column:2;grid-row:1/3;align-self:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border:1px solid var(--rule);padding:4px 8px}
+  .land-note{max-width:820px;margin:18px auto 0;text-align:center;font-size:12px;color:var(--faint)}
+  @media(max-width:560px){.land-row{grid-template-columns:1fr auto}.land-row .state{display:none}}
+
+  /* ── statement ────────────────────────────────────────── */
+  .statement{background:var(--pine);color:#eef1ea;text-align:center}
+  .statement blockquote{margin:0 auto;max-width:760px;font-family:var(--serif);font-weight:300;font-size:clamp(1.45rem,3.2vw,2.3rem);line-height:1.32;letter-spacing:-.014em}
+  .statement blockquote em{font-style:italic;color:#c8d5c6}
+  .statement cite{display:block;margin-top:26px;font-family:var(--sans);font-style:normal;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a9b8a6}
+  .statement .marks{width:34px;height:1px;background:#7c9180;margin:0 auto 30px}
+
+  /* ── visit ────────────────────────────────────────────── */
+  .visit{background:var(--white);border-top:1px solid var(--rule)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);margin-top:clamp(30px,4vw,48px);align-items:start}
+  .visit h3{font-family:var(--serif);font-weight:400;font-size:1.32rem;letter-spacing:-.01em}
+  .visit dl{margin:14px 0 0;border-top:1px solid var(--rule)}
+  .visit dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:13px}
+  .visit dt{color:var(--faint)}
+  .visit dd{margin:0;text-align:right}
+  .visit .phone{display:inline-block;margin-top:22px;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.01em;border-bottom:1px solid var(--pine);padding-bottom:4px}
+  form{display:grid;gap:12px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+  input,select,textarea{width:100%;padding:11px 12px;background:var(--ivory);border:1px solid var(--rule);font:inherit;font-size:14px;color:var(--ink);border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--pine);outline-offset:1px}
+  button{margin-top:2px;padding:14px 20px;background:var(--pine);color:var(--ivory);border:1px solid var(--pine);font:inherit;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+  button:hover{background:transparent;color:var(--pine)}
+  .ok{margin-top:4px;font-size:13px;color:var(--pine)}
+  @media(max-width:820px){.visit-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--rule);padding:26px var(--pad) 32px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--faint)}
+  footer .note{max-width:54ch;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="#top">Loktak<small>Estates</small></a>
+  <nav aria-label="Sections">
+    <a href="#homes">Homes</a><a href="#land">Land</a><a href="#visit">Visiting</a><a href="#viewing">Book a viewing</a>
+  </nav>
+  <a class="tel" href="tel:+913852200110">+91 38522 00110</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=82" alt="A white house with wide windows, set behind a garden" fetchpriority="high">
+    <div class="hero-inner">
+      <p class="eyebrow">Imphal · Bishnupur · Moirang</p>
+      <h1>Homes on the quiet<br>side of the lake.</h1>
+      <p>Fourteen houses and six plots, each one walked and surveyed by us before it reached this page. Viewings most mornings, papers on the table.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="#homes">See the homes</a>
+        <a class="btn line" href="https://wa.me/918787702911">WhatsApp the desk</a>
+      </div>
+    </div>
+    <div class="hero-credit">
+      <span>House 04 · Moirang Road</span>
+      <span>Est. 2009</span>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div><b>14</b><span>Homes listed</span></div>
+    <div><b>6</b><span>Plots with clean papers</span></div>
+    <div><b>Same day</b><span>Reply to every enquiry</span></div>
+  </div>
+
+  <section id="homes">
+    <div class="centre">
+      <p class="eyebrow">Available this week</p>
+      <h2>Three homes, ready<br>to walk through.</h2>
+      <p>Every listing carries its boundary, its paperwork and the year it was built. If it is not ready to sell, it is not here.</p>
+    </div>
+
+    <div class="homes">
+      <article class="home">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=78" alt="Living room with tall windows and pale timber floors" loading="lazy">
+          <span class="flag">Ready to view</span>
+        </figure>
+        <div class="body">
+          <p class="price">₹1.42 Cr</p>
+          <h3>Moirang Road 04</h3>
+          <p class="meta">Moirang Road, Imphal</p>
+          <div class="specs"><span>4 bed</span><span>2,180 sq ft</span><span>Built 2023</span></div>
+          <a class="book" href="#viewing">Book a viewing</a>
+        </div>
+      </article>
+
+      <article class="home">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=78" alt="Bedroom with a woven headboard and morning light" loading="lazy">
+          <span class="flag">Ready to view</span>
+        </figure>
+        <div class="body">
+          <p class="price">₹96 L</p>
+          <h3>Bishnupur 07</h3>
+          <p class="meta">Bishnupur, near the market</p>
+          <div class="specs"><span>3 bed</span><span>1,540 sq ft</span><span>Built 2021</span></div>
+          <a class="book" href="#viewing">Book a viewing</a>
+        </div>
+      </article>
+
+      <article class="home">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=78" alt="A stone terrace facing a garden" loading="lazy">
+          <span class="flag">By appointment</span>
+        </figure>
+        <div class="body">
+          <p class="price">₹2.10 Cr</p>
+          <h3>Lakeside 02</h3>
+          <p class="meta">Sixty metres of shoreline</p>
+          <div class="specs"><span>5 bed</span><span>3,400 sq ft</span><span>Built 2019</span></div>
+          <a class="book" href="#viewing">Book a viewing</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="land" id="land">
+    <div class="centre">
+      <p class="eyebrow">Land</p>
+      <h2>Six plots, each<br>with clean papers.</h2>
+      <p>We do not list land we have not surveyed. Boundary statement and sale deed, shown before you visit.</p>
+    </div>
+
+    <div class="land-list">
+      <div class="land-row">
+        <span class="name">Thanga 01</span>
+        <span class="size">0.32 acre · 1.1 km from the shore road</span>
+        <span class="state">Papers ready</span>
+        <span class="price">₹38 L</span>
+      </div>
+      <div class="land-row">
+        <span class="name">Moirang 05</span>
+        <span class="size">0.40 acre · road frontage · water at the gate</span>
+        <span class="state">Papers ready</span>
+        <span class="price">₹52 L</span>
+      </div>
+    </div>
+    <p class="land-note">Four further plots are under survey. They will be listed when the boundary statement is signed.</p>
+  </section>
+
+  <section class="statement">
+    <div class="marks" aria-hidden="true"></div>
+    <blockquote>
+      “We build two or three houses a year and sell them ourselves. That is slow on purpose — <em>a boundary is easier to walk than to argue about later.</em>”
+    </blockquote>
+    <cite>Th. Ibohal Singh · founder</cite>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="centre">
+      <p class="eyebrow">Visiting</p>
+      <h2>Come and walk<br>the boundary.</h2>
+      <p>We show property in person, on the land, with the papers in hand. Call ahead and we will meet you there.</p>
+    </div>
+
+    <div class="visit-grid">
+      <div>
+        <h3>Office &amp; hours</h3>
+        <dl>
+          <div><dt>Monday – Friday</dt><dd>9:00 – 17:30</dd></div>
+          <div><dt>Saturday</dt><dd>9:00 – 13:00</dd></div>
+          <div><dt>Sunday</dt><dd>By appointment</dd></div>
+          <div><dt>Office</dt><dd>Thangal Bazar, Imphal</dd></div>
+          <div><dt>Viewings</dt><dd>Most mornings</dd></div>
+        </dl>
+        <a class="phone" href="tel:+913852200110">+91 38522 00110</a>
+      </div>
+
+      <div id="viewing">
+        <h3>Book a viewing</h3>
+        <form id="f" style="margin-top:14px">
+          <div class="two">
+            <div><label for="n">Name</label><input id="n" name="name" required></div>
+            <div><label for="p">Phone</label><input id="p" name="phone" inputmode="tel" required></div>
+          </div>
+          <div>
+            <label for="prop">Property</label>
+            <select id="prop" name="property">
+              <option>Moirang Road 04 — ₹1.42 Cr</option>
+              <option>Bishnupur 07 — ₹96 L</option>
+              <option>Lakeside 02 — ₹2.10 Cr</option>
+              <option>Land — Thanga 01</option>
+              <option>Land — Moirang 05</option>
+            </select>
+          </div>
+          <div class="two">
+            <div><label for="d">Preferred day</label><input id="d" name="day" type="date"></div>
+            <div>
+              <label for="t">Time</label>
+              <select id="t" name="time"><option>Morning</option><option>Afternoon</option><option>Late afternoon</option></select>
+            </div>
+          </div>
+          <div><label for="m">Anything else</label><textarea id="m" name="message" rows="3" placeholder="Who is coming, and from where?"></textarea></div>
+          <button type="submit">Request a viewing</button>
+          <p class="ok" id="ok" hidden>Thank you — we will confirm the time by phone today.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Loktak Estates, Imphal</span>
+  <span class="note">Sample concept built by Mabbelle Studios. Names, prices and photographs are illustrative.</span>
+  <a href="#top">Top ↑</a>
+</footer>
+
+<script>
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault()
+    e.target.hidden = true
+    document.getElementById('ok').hidden = false
+  })
+</script>
+</body>
+</html>

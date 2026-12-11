@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Search, Compass, Terminal, Rocket } from 'lucide-react'
+import { Search, Compass, Terminal, Rocket, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { NORTHEAST_OUTLINE_PATH, NORTHEAST_OUTLINE_VIEWBOX } from './northeastIndiaOutline'
 
 const HAIRLINE = 'border-line/15'
@@ -11,7 +12,7 @@ const STEPS = [
     title: 'Discover',
     icon: Search,
     description:
-      'We sit with the problem — registers, WhatsApp groups, Excel sheets, front-desk chaos — and map what actually happens in your school or business each day.',
+      'Registers, WhatsApp groups, Excel sheets, front-desk chaos — we map what actually happens each day.',
     deliverable: 'Written scope · honest timeline',
   },
   {
@@ -19,15 +20,15 @@ const STEPS = [
     title: 'Design',
     icon: Compass,
     description:
-      'Screens before code. Information architecture, flows and visual direction reviewed with you, so nothing expensive is discovered after it is built.',
-    deliverable: 'Clickable design · fixed quote',
+      'Screens before code. Flows and visual direction reviewed with you, so nothing gets rebuilt late.',
+    deliverable: 'Clickable design · scope agreed',
   },
   {
     step: '03',
     title: 'Build',
     icon: Terminal,
     description:
-      'One team writes the design and the code — no handoff losses. Real data, role-based access, payments and reports tested against your actual workflow.',
+      'One team writes the design and the code — no handoff losses. Real data and your actual workflow, tested.',
     deliverable: 'Weekly demo link',
   },
   {
@@ -35,7 +36,7 @@ const STEPS = [
     title: 'Launch',
     icon: Rocket,
     description:
-      'Domain, hosting, backups and staff training handled. We stay reachable after go-live, because software that nobody maintains quietly dies.',
+      'Domain, hosting, backups and staff training handled. We stay reachable after go-live.',
     deliverable: 'Live site · source handover',
   },
 ]
@@ -50,7 +51,7 @@ const FACTS: [string, string][] = [
 const TERMS = [
   ['Agreement', 'Plain-language contract before any work starts.'],
   ['Privacy', 'Mutual NDA — your student and customer data stays yours.'],
-  ['Payment', '30% advance to begin, rest on delivery. No surprises.'],
+  ['Timeline', 'Agreed up front, updated as we go. No surprises.'],
   ['Ownership', 'Source code and accounts handed over to you.'],
 ]
 
@@ -78,9 +79,15 @@ export const Process: React.FC = () => {
         <div className="flex flex-col gap-4 font-mono text-[11px] tracking-wider text-muted uppercase sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 bg-leaf animate-pulse" />
-            <span>Mutual NDA · Plain contract · 30% upfront</span>
+            <span>Mutual NDA · Plain contract · Weekly demos</span>
           </div>
-          <span className="text-brand font-semibold">Step-by-step workflow ↓</span>
+          <Link
+            to="/contact#schedule"
+            className="inline-flex items-center gap-1.5 font-semibold text-brand transition-colors hover:text-gold"
+          >
+            Book a meet — pick a day &amp; time
+            <ArrowUpRight className="h-3 w-3" />
+          </Link>
         </div>
       </div>
 
@@ -101,14 +108,9 @@ export const Process: React.FC = () => {
             template.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
-            Mabbelle Studios exists to help schools, cafes and growing businesses across Manipur and the
-            seven sisters put up a real digital presence: a fast website of their own, and simple
-            software that replaces registers, Excel sheets and endless WhatsApp threads.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
-            We have designed and shipped with more than five startups, and we keep the studio deliberately
-            focused so every project gets senior attention on both design and code. That is the whole
-            pitch — quality work, delivered properly, from a team that is actually here.
+            We help schools, cafes and growing businesses across Manipur put up a real digital
+            presence: a fast site of their own, and simple software that replaces registers and
+            endless WhatsApp threads.
           </p>
         </div>
 
@@ -164,6 +166,23 @@ export const Process: React.FC = () => {
             </motion.div>
           )
         })}
+      </div>
+
+      {/* ─── Book a meet ─── */}
+      <div className={`mt-8 flex flex-col items-start justify-between gap-5 border p-6 sm:flex-row sm:items-center sm:p-7 ${HAIRLINE}`}>
+        <div>
+          <h3 className="text-sm font-bold text-ink">Prefer to talk it through first?</h3>
+          <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted">
+            Book a 20-minute call. Choose a day and a time on the contact page — we confirm by email.
+          </p>
+        </div>
+        <Link
+          to="/contact#schedule"
+          className={`inline-flex items-center gap-2 border bg-canvas px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-canvas ${HAIRLINE}`}
+        >
+          <span>Book a meet</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
       {/* ─── Engagement terms ─── */}

@@ -2,6 +2,8 @@ import React from 'react'
 import { Hero } from '../components/Hero'
 import { FlexCarousel } from '../components/FlexCarousel'
 import { About } from '../components/About'
+import { SelectedWork } from '../components/SelectedWork'
+import { ClosingCTA } from '../components/ClosingCTA'
 
 const carouselItems = [
   {
@@ -70,8 +72,14 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. About Section (Signal-A Manifesto Style) */}
+      {/* 3. Selected work — three projects, straight to the pages */}
+      <SelectedWork />
+
+      {/* 4. About Section (Signal-A Manifesto Style) */}
       <About />
+
+      {/* 5. Closing note */}
+      <ClosingCTA />
     </div>
   )
 }

@@ -32,7 +32,7 @@ const getStackScale = () => {
   return Math.round(raw * 100) / 100
 }
 
-export const About: React.FC = () => {
+export const About: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false }) => {
   // Accordion state for process items
   const [openProcess, setOpenProcess] = useState<string | null>('discovery')
   const stackScale = useSyncExternalStore(subscribeViewport, getStackScale, () => 1)
@@ -45,37 +45,37 @@ export const About: React.FC = () => {
     {
       index: '01',
       id: 'discovery',
-      name: 'First Call & Project Planning',
+      name: 'First Call & Planning',
       description:
-        'We get on a quick call to talk about what you need, what pages or features you want, and when you need it done. We agree on the full plan together so there are no surprises later.',
+        'A short call about what you need, which pages or features, and when. We agree the plan together — no surprises later.',
     },
     {
       index: '02',
       id: 'nda',
-      name: 'Signing an NDA (Keeping Your Idea Private)',
+      name: 'NDA — Your Idea Stays Private',
       description:
-        'Your ideas, business data, and student records stay 100% private. Before we look at anything sensitive, we sign a simple Non-Disclosure Agreement (NDA) so your project is legally protected.',
+        'Your ideas, business data and student records stay private. We sign a simple NDA before looking at anything sensitive.',
     },
     {
       index: '03',
       id: 'contract',
-      name: 'Simple Freelance Contract',
+      name: 'Simple Contract',
       description:
-        'We sign a straightforward freelance agreement that clearly lists what we will build, the deadlines, and the price. Everything belongs to you once finished, with zero hidden fees.',
+        'A straightforward agreement listing what we build and when. Everything is yours once it is finished.',
     },
     {
       index: '04',
       id: 'kickoff',
-      name: '30% Advance Payment to Start',
+      name: 'Work Starts',
       description:
-        'To lock in our time and officially start designing and building, you pay 30% upfront. The remaining 70% is paid in stages as we show you progress or when the project is finished.',
+        'Once the contract is signed we start building, and you see live progress as each part is finished — not at the end.',
     },
     {
       index: '05',
       id: 'delivery',
-      name: 'Reviewing Progress & Launching',
+      name: 'Review & Launch',
       description:
-        'We send you live links as we build so you can click around and give feedback. Once you are completely happy, we help you launch it, hand over all the files and passwords, and show you how to use it.',
+        'We send live links as we build so you can click around and give feedback. Then we launch, hand over the files and passwords, and show you how to use it.',
     },
   ]
 
@@ -92,6 +92,7 @@ export const About: React.FC = () => {
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* ─── Massive Editorial Banner Headline (Signal-A Style) ─── */}
+        {!hideHeader && (
         <div className="mb-14 md:mb-18 pb-8 border-b border-line/15">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
@@ -111,6 +112,7 @@ export const About: React.FC = () => {
             </div>
           </motion.div>
         </div>
+        )}
 
         {/* ─── Dual-Column Narrative: Real People + Practical Systems ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-12 border-t border-line/15 mb-28 md:mb-36">
@@ -120,16 +122,17 @@ export const About: React.FC = () => {
               <span>Practical Solutions That Work</span>
             </div>
             <p className="text-sm font-sans normal-case text-ink font-medium leading-relaxed">
-              Software should remove operational headaches, not create new ones. Whether it’s a first website for a growing business or a school’s entire admin workload, we build tools people actually enjoy using.
+              Software should remove headaches, not add them. A first website or a school’s whole
+              admin load — we build tools people actually enjoy using.
             </p>
           </div>
 
           <div className="lg:col-span-7 space-y-8 text-base sm:text-lg lg:text-xl text-ink/85 leading-relaxed font-normal">
             <p>
-              Mabbelle Studios is a studio and technology company working directly with business owners, founders and educators who want a strong web presence or custom software for daily operations.
-            </p>
-            <p>
-              Our current focus is <strong className="font-semibold text-ink">educational institutions and schools</strong> — custom <strong className="font-semibold text-brand">School ERP systems</strong> for student records, attendance, report cards, fees and parent communication, without the weight of legacy software.
+              We work directly with business owners, founders and educators who want a strong web
+              presence or software for their daily operations. Our focus now is schools: custom{' '}
+              <strong className="font-semibold text-brand">School ERP systems</strong> for records,
+              attendance, report cards, fees and parent communication.
             </p>
           </div>
         </div>
@@ -137,40 +140,41 @@ export const About: React.FC = () => {
 
 
         {/* ─── School ERP Deep Dive Banner with BounceCards ─── */}
-        <div className="mb-28 md:mb-36 p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-deep via-brand to-deep text-white shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="mb-28 md:mb-36 p-8 sm:p-12 rounded-3xl border border-line/15 bg-surface text-ink shadow-xl relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
             {/* Left Content */}
             <div className="max-w-2xl flex-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono uppercase tracking-wider text-[#38bdf8] mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/25 text-xs font-mono uppercase tracking-wider text-brand mb-5">
                 <School className="w-3.5 h-3.5" />
                 <span>Made for Schools &amp; Colleges</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-ink mb-4">
                 One Simple App to Run Your Entire School.
               </h3>
-              <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-8">
-                Say goodbye to lost paper registers, messy Excel sheets, and delayed fee follow-ups. We build an easy, custom system for your school where teachers take attendance in seconds, parents get instant WhatsApp alerts, and fees are tracked automatically.
+              <p className="text-muted text-sm sm:text-base leading-relaxed mb-8">
+                Paper registers, messy sheets and delayed fee follow-ups, gone. Attendance in
+                seconds, instant WhatsApp alerts to parents, fees tracked automatically.
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10 font-mono text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-line/15 font-mono text-xs">
                 <div className="space-y-1">
-                  <div className="text-white/40 uppercase text-[10px]">Student Records</div>
-                  <div className="font-semibold text-white">All in One Place</div>
+                  <div className="text-muted uppercase text-[10px]">Student Records</div>
+                  <div className="font-semibold text-ink">All in One Place</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-white/40 uppercase text-[10px]">School Fees</div>
-                  <div className="font-semibold text-emerald-400">Easy Due Tracking</div>
+                  <div className="text-muted uppercase text-[10px]">School Fees</div>
+                  <div className="font-semibold text-emerald-500">Easy Due Tracking</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-white/40 uppercase text-[10px]">Daily Attendance</div>
-                  <div className="font-semibold text-[#38bdf8]">Instant Alerts</div>
+                  <div className="text-muted uppercase text-[10px]">Daily Attendance</div>
+                  <div className="font-semibold text-brand">Instant Alerts</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-white/40 uppercase text-[10px]">Parent App</div>
-                  <div className="font-semibold text-gold-bright">Phone &amp; Web</div>
+                  <div className="text-muted uppercase text-[10px]">Parent App</div>
+                  <div className="font-semibold text-gold">Phone &amp; Web</div>
                 </div>
               </div>
             </div>
@@ -180,24 +184,24 @@ export const About: React.FC = () => {
               <BounceCards
                 images={[
                   {
-                    src: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=480&h=480&fit=crop',
-                    alt: 'Modern school classroom campus',
+                    src: '/projects/afterclass/preview.png',
+                    alt: 'After Class campus discovery platform',
                   },
                   {
-                    src: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=480&h=480&fit=crop',
-                    alt: 'Students learning in class',
+                    src: '/projects/samples/dashboard.webp',
+                    alt: 'Studio operations and leads dashboard',
                   },
                   {
-                    src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=480&h=480&fit=crop',
-                    alt: 'Collaborative group discussion',
+                    src: '/moksa-preview.webp',
+                    alt: 'MOKSA Coffee House website',
                   },
                   {
-                    src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=480&h=480&fit=crop',
-                    alt: 'Digital administration dashboard',
+                    src: '/projects/flatzy/desktop-01.png',
+                    alt: 'Flatzy Kolkata property platform',
                   },
                   {
-                    src: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=480&h=480&fit=crop',
-                    alt: 'School library and student study space',
+                    src: '/projects/wyrcan/preview.webp',
+                    alt: 'Wyrcan Media digital atelier',
                   },
                 ]}
                 containerWidth={380 * stackScale}
@@ -225,7 +229,7 @@ export const About: React.FC = () => {
         <div className="pt-12 border-t border-line/15 mb-28 md:mb-36">
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider text-muted mb-8">
             <span>[ 02 — HOW WE WORK TOGETHER ]</span>
-            <span>Simple Steps, NDA &amp; Payment</span>
+            <span>Simple Steps · NDA · Contract</span>
           </div>
 
           <div className="divide-y divide-line/12 border-y border-line/12">
@@ -236,7 +240,7 @@ export const About: React.FC = () => {
                 <div key={item.id} className="py-5 transition-colors hover:bg-line/[0.04]">
                   <button
                     onClick={() => toggleProcess(item.id)}
-                    className="w-full flex items-center justify-between text-left group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand cursor-pointer"
+                    className="w-full min-h-11 flex items-center justify-between text-left group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand cursor-pointer"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                   >
@@ -284,7 +288,7 @@ export const About: React.FC = () => {
               Need a website or customized school system?
             </span>
             <p className="text-sm sm:text-base font-semibold text-ink">
-              Let’s discuss your requirements and walk through a demo of our customized solutions.
+              Tell us what you need — we’ll walk you through a demo.
             </p>
           </div>
           <Link

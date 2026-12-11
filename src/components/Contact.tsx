@@ -1,50 +1,46 @@
 import React, { useState } from 'react'
-import { Send, Check, AlertCircle, MapPin, ArrowUpRight, Copy, Mail } from 'lucide-react'
+import { Send, Check, AlertCircle, Copy, ArrowUpRight, Phone } from 'lucide-react'
+import { MeetScheduler, type Meeting } from './MeetScheduler'
+import { NortheastMapBackdrop } from './NortheastMapBackdrop'
 
 interface ContactProps {
   initialService?: string
 }
 
 const HAIRLINE = 'border-line/15'
-const STUDIO_EMAIL = 'hello@mabbellestudios.com'
+const WHATSAPP_NUMBER = '918787702911'
 
-const PROJECT_TYPES = [
-  'VidyaSetu School ERP Licence',
-  'Custom Business or Cafe Website',
-  'Custom School or College Website',
-  'Custom Web Application',
-  'Other',
-]
-
-const BUDGETS = [
-  'Under ₹10,000',
-  '₹10,000 – ₹50,000',
-  '₹50,000 – ₹1,00,000',
-  'Above ₹1,00,000',
-  'Not decided yet',
-]
-
-const FACTS: [string, string][] = [
-  ['Response', 'Every brief is read by the studio. Expect a considered reply within one working day.'],
-  ['Terms', 'Mutual NDA, signed contract and a 30% advance deposit before work starts.'],
-  ['Based in', 'Imphal, Manipur · serving schools and businesses across the 7 Sisters.'],
-]
+const formatMeeting = (meeting: Meeting) => {
+  if (!meeting.date || !meeting.time) return ''
+  const [y, m, d] = meeting.date.split('-').map(Number)
+  const day = new Date(y, m - 1, d).toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+  const [h, min] = meeting.time.split(':').map(Number)
+  const suffix = h >= 12 ? 'PM' : 'AM'
+  const hour = h % 12 === 0 ? 12 : h % 12
+  return `${day} at ${hour}:${String(min).padStart(2, '0')} ${suffix} IST`
+}
 
 const FIELD_BASE =
   'w-full border bg-surface px-4 py-3 text-sm text-ink placeholder-muted/50 transition-colors focus:outline-none focus:border-brand'
+const LABEL = 'mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink'
 
 export const Contact: React.FC<ContactProps> = ({ initialService }) => {
   const [formData, setFormData] = useState({
     name: '',
+    phone: '',
     email: '',
-    school: '',
-    projectType: initialService || PROJECT_TYPES[0],
-    budget: '',
+    projectType: initialService || 'General enquiry',
     description: '',
   })
 
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'submitted'>('idle')
+  const [meeting, setMeeting] = useState<Meeting>({ date: '', time: '' })
   const [copied, setCopied] = useState(false)
 
   React.useEffect(() => {
@@ -66,23 +62,21 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
 
   const formatBriefText = () =>
     [
-      `Project Enquiry — ${formData.projectType}`,
-      `----------------------------------------`,
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      `School / Organization: ${formData.school || '—'}`,
-      `Requirement: ${formData.projectType}`,
-      `Estimated Budget: ${formData.budget || '—'}`,
+      'Hi Mabbelle Studios,',
       ``,
-      `Details:`,
-      formData.description,
+      `I'm ${formData.name.trim()}.`,
+      ``,
+      `• Phone: ${formData.phone.trim() || '—'}`,
+      `• Email: ${formData.email.trim()}`,
+      `• Project: ${formData.projectType}`,
+      `• Meeting: ${formatMeeting(meeting) || 'not needed right now'}`,
+      ``,
+      'Brief:',
+      formData.description.trim(),
     ].join('\n')
 
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent(`Project Enquiry: ${formData.projectType} — ${formData.name}`)
-    const body = encodeURIComponent(formatBriefText())
-    return `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`
-  }
+  const buildWhatsAppHref = () =>
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formatBriefText())}`
 
   const handleCopyBrief = async () => {
     try {
@@ -99,15 +93,18 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
     if (!formData.name.trim()) {
       errs.name = 'Please provide your name.'
     }
+    if (formData.phone.trim() && formData.phone.replace(/\D/g, '').length < 7) {
+      errs.phone = 'Please check this number.'
+    }
     if (!formData.email.trim()) {
       errs.email = 'Please provide your email address.'
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       errs.email = 'Please enter a valid email address.'
     }
     if (!formData.description.trim()) {
-      errs.description = 'Please include a brief description of your requirement.'
+      errs.description = 'Please include a short brief.'
     } else if (formData.description.trim().length < 15) {
-      errs.description = 'Please provide a little more detail (at least 15 characters).'
+      errs.description = 'A little more detail, please (15 characters or more).'
     }
     setErrors(errs)
     return Object.keys(errs).length === 0
@@ -115,8 +112,14 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!validate()) return
-    setStatus('submitted')
+    if (!validate()) {
+      const firstError = document.querySelector('[aria-invalid="true"]')
+      if (firstError instanceof HTMLElement) firstError.focus()
+      return
+    }
+    const opened = window.open(buildWhatsAppHref(), '_blank', 'noopener,noreferrer')
+    // If the browser blocked the tab, keep the brief on screen so it can still be sent.
+    if (!opened) setStatus('submitted')
   }
 
   const errorText = (id: string, message?: string) =>
@@ -136,142 +139,108 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
       className="relative mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32 lg:px-8"
       aria-label="Contact Mabbelle Studios"
     >
+      <NortheastMapBackdrop />
       {/* ─── Section header ─── */}
       <div className={`mb-10 border-b pb-7 ${HAIRLINE}`}>
         <span className="mb-4 block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-          [ 02 — START YOUR PROJECT ]
+          [ 02 — CONTACT ]
         </span>
         <h2 className="text-[2.1rem] font-extrabold uppercase leading-[0.98] tracking-[-0.04em] text-ink break-words sm:text-[3.1rem] md:text-[4rem] lg:text-[4.6rem]">
-          Tell us what your school needs.
+          Tell us what you need.
         </h2>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Share a few details and we'll come back with an honest quote, a clear timeline and what is
-          actually worth building for you.
+          A few lines, or a 20-minute call.
         </p>
       </div>
 
-      {/* ─── Two-cell body: context + enquiry form ─── */}
-      <div className={`grid gap-px border bg-line/15 lg:grid-cols-12 ${HAIRLINE}`}>
-        {/* Left · context */}
-        <div className="bg-canvas p-7 sm:p-9 lg:col-span-5">
-          <h3 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-            How we work together
-          </h3>
+      {status === 'submitted' ? (
+        <div className={`border bg-canvas p-7 sm:p-9 ${HAIRLINE}`}>
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center bg-leaf/15 text-leaf">
+              <Check className="h-4 w-4 stroke-[3]" />
+            </span>
+            <h3 className="text-xl font-bold tracking-tight text-ink">Enquiry ready to send</h3>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            Send it from your email app, or copy it.
+          </p>
 
-          <div className="mt-6">
-            {FACTS.map(([label, detail], i) => (
+          <div className={`mt-7 border ${HAIRLINE}`}>
+            {[
+              ['Name', formData.name],
+              ['Phone', formData.phone || '—'],
+              ['Email', formData.email],
+              ['Brief', formData.description],
+              ['Meeting', formatMeeting(meeting) || '—'],
+            ].map(([label, value], i, arr) => (
               <div
                 key={label}
-                className={`py-4 ${i < FACTS.length - 1 ? `border-b ${HAIRLINE}` : ''}`}
+                className={`grid grid-cols-1 gap-1 px-5 py-3 sm:grid-cols-3 sm:items-start ${
+                  i < arr.length - 1 ? `border-b ${HAIRLINE}` : ''
+                }`}
               >
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                   {label}
                 </span>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{detail}</p>
+                <span className="break-words text-[13px] font-medium text-ink sm:col-span-2">
+                  {value}
+                </span>
               </div>
             ))}
           </div>
 
-          <div className={`mt-6 border-t pt-6 ${HAIRLINE}`}>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              Our working principle
-            </p>
-            <p className="mt-2 text-lg font-bold tracking-tight text-ink">
-              “Smarter systems for real people.”
-            </p>
-            <p className="mt-5 flex items-center gap-2 font-mono text-[11px] tracking-wider text-brand uppercase">
-              <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              Imphal, Manipur · Northeast India
-            </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={buildWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gold-bright px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-deep transition-colors hover:bg-deep hover:text-gold-bright"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              <span>Open WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyBrief}
+              className={`inline-flex cursor-pointer items-center gap-2 border bg-surface px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-canvas ${HAIRLINE}`}
+            >
+              {copied ? <Check className="h-3.5 w-3.5 text-leaf" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setStatus('idle')}
+              className={`inline-flex cursor-pointer items-center gap-2 border bg-canvas px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:text-ink ${HAIRLINE}`}
+            >
+              <span>Edit</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
-
-        {/* Right · enquiry form */}
-        <div className="bg-canvas p-7 sm:p-9 lg:col-span-7">
-          {status === 'submitted' ? (
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center bg-leaf/15 text-leaf">
-                  <Check className="h-4 w-4 stroke-[3]" />
+      ) : (
+        <form onSubmit={handleSubmit} noValidate>
+          <div className={`grid gap-px border bg-line/15 lg:grid-cols-12 ${HAIRLINE}`}>
+            {/* ─── Left · who you are and what you need ─── */}
+            <div className="bg-canvas p-7 sm:p-9 lg:col-span-7">
+              <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-5 ${HAIRLINE}`}>
+                <h3 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">Your details</h3>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  <span className="text-gold">*</span> required
                 </span>
-                <h3 className="text-xl font-bold tracking-tight text-ink">Enquiry ready to send</h3>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Your project brief is validated and formatted below. Send it directly via your email
-                client or copy the brief to share with us on WhatsApp or email.
-              </p>
-
-              <div className={`mt-7 border ${HAIRLINE}`}>
-                {[
-                  ['Name', formData.name],
-                  ['Email', formData.email],
-                  ['School / Organization', formData.school || '—'],
-                  ['Requirement', formData.projectType],
-                  ['Budget', formData.budget || '—'],
-                  ['Brief', formData.description],
-                ].map(([label, value], i, arr) => (
-                  <div
-                    key={label}
-                    className={`grid grid-cols-1 gap-1 px-5 py-3 sm:grid-cols-3 sm:items-start ${
-                      i < arr.length - 1 ? `border-b ${HAIRLINE}` : ''
-                    }`}
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                      {label}
-                    </span>
-                    <span className="break-words text-[13px] font-medium text-ink sm:col-span-2">
-                      {value}
-                    </span>
-                  </div>
-                ))}
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={buildMailtoHref()}
-                  className="inline-flex items-center gap-2 bg-gold-bright px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-deep transition-colors hover:bg-deep hover:text-gold-bright"
-                >
-                  <Mail className="h-3.5 w-3.5" />
-                  <span>Open in Email App</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyBrief}
-                  className={`inline-flex cursor-pointer items-center gap-2 border bg-surface px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-canvas ${HAIRLINE}`}
-                >
-                  {copied ? <Check className="h-3.5 w-3.5 text-leaf" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copied ? 'Brief copied' : 'Copy brief'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setStatus('idle')}
-                  className={`inline-flex cursor-pointer items-center gap-2 border bg-canvas px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:text-ink ${HAIRLINE}`}
-                >
-                  <span>Edit enquiry</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate>
-              <div className={`border-b pb-6 ${HAIRLINE}`}>
-                <h3 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                  Project enquiry
-                </h3>
-                <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                  Fields marked <span className="text-gold">*</span> are required
+              {initialService && (
+                <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-brand">
+                  About: {formData.projectType}
                 </p>
-              </div>
+              )}
 
-              <div className="grid grid-cols-1 gap-5 py-7 sm:grid-cols-2">
+              <div className="mt-6 grid gap-5">
                 <div>
-                  <label
-                    htmlFor="name"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink"
-                  >
-                    Your name <span className="text-gold">*</span>
+                  <label htmlFor="name" className={LABEL}>
+                    Name <span className="text-gold">*</span>
                   </label>
                   <input
                     id="name"
@@ -279,6 +248,7 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
                     value={formData.name}
                     onChange={(e) => updateField('name', e.target.value)}
                     placeholder="Jane Doe"
+                    autoComplete="name"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'name-error' : undefined}
                     className={`${FIELD_BASE} ${errors.name ? 'border-red-500' : HAIRLINE}`}
@@ -286,127 +256,94 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
                   {errorText('name-error', errors.name)}
                 </div>
 
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="phone" className={LABEL}>
+                      Phone <span className="font-normal text-muted normal-case">(optional)</span>
+                    </label>
+                    <input
+                      id="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => updateField('phone', e.target.value)}
+                      placeholder="+91 90000 00000"
+                      autoComplete="tel"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'phone-error' : undefined}
+                      className={`${FIELD_BASE} ${errors.phone ? 'border-red-500' : HAIRLINE}`}
+                    />
+                    {errorText('phone-error', errors.phone)}
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className={LABEL}>
+                      Email <span className="text-gold">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => updateField('email', e.target.value)}
+                      placeholder="jane@school.edu"
+                      autoComplete="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
+                      className={`${FIELD_BASE} ${errors.email ? 'border-red-500' : HAIRLINE}`}
+                    />
+                    {errorText('email-error', errors.email)}
+                  </div>
+                </div>
+
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink"
-                  >
-                    Email address <span className="text-gold">*</span>
+                  <label htmlFor="description" className={LABEL}>
+                    Brief <span className="text-gold">*</span>
                   </label>
-                  <input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => updateField('email', e.target.value)}
-                    placeholder="jane@school.edu"
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'email-error' : undefined}
-                    className={`${FIELD_BASE} ${errors.email ? 'border-red-500' : HAIRLINE}`}
+                  <textarea
+                    id="description"
+                    rows={6}
+                    value={formData.description}
+                    onChange={(e) => updateField('description', e.target.value)}
+                    placeholder="What you need, and what to fix first."
+                    aria-invalid={Boolean(errors.description)}
+                    aria-describedby={errors.description ? 'description-error' : undefined}
+                    className={`${FIELD_BASE} resize-none ${
+                      errors.description ? 'border-red-500' : HAIRLINE
+                    }`}
                   />
-                  {errorText('email-error', errors.email)}
+                  {errorText('description-error', errors.description)}
                 </div>
               </div>
+            </div>
 
-              <div className={`grid grid-cols-1 gap-5 border-t py-7 sm:grid-cols-2 ${HAIRLINE}`}>
-                <div>
-                  <label
-                    htmlFor="school"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink"
-                  >
-                    School / Organization{' '}
-                    <span className="font-normal text-muted normal-case">(optional)</span>
-                  </label>
-                  <input
-                    id="school"
-                    type="text"
-                    value={formData.school}
-                    onChange={(e) => setFormData({ ...formData, school: e.target.value })}
-                    placeholder="St. Xavier's Higher Sec. School"
-                    className={`${FIELD_BASE} ${HAIRLINE}`}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="projectType"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink"
-                  >
-                    What do you need
-                  </label>
-                  <select
-                    id="projectType"
-                    value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className={`${FIELD_BASE} ${HAIRLINE}`}
-                  >
-                    {!PROJECT_TYPES.includes(formData.projectType) && (
-                      <option value={formData.projectType}>{formData.projectType}</option>
-                    )}
-                    {PROJECT_TYPES.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+            {/* ─── Right · book a meet, then send ─── */}
+            <div id="schedule" className="flex flex-col bg-canvas p-7 scroll-mt-24 sm:p-9 lg:col-span-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">Book a meet</h3>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  20 min · optional
+                </span>
               </div>
 
-              <div className={`border-t py-7 ${HAIRLINE}`}>
-                <label
-                  htmlFor="budget"
-                  className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink"
-                >
-                  Estimated budget{' '}
-                  <span className="font-normal text-muted normal-case">(optional)</span>
-                </label>
-                <select
-                  id="budget"
-                  value={formData.budget}
-                  onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                  className={`${FIELD_BASE} ${HAIRLINE}`}
-                >
-                  <option value="">Select a range...</option>
-                  {BUDGETS.map((tier) => (
-                    <option key={tier} value={tier}>
-                      {tier}
-                    </option>
-                  ))}
-                </select>
+              <div className="mt-5">
+                <MeetScheduler value={meeting} onChange={setMeeting} />
               </div>
 
-              <div className={`border-t py-7 ${HAIRLINE}`}>
-                <label
-                  htmlFor="description"
-                  className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink"
+              <div className={`mt-6 border-t pt-6 lg:mt-auto ${HAIRLINE}`}>
+                <button
+                  type="submit"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-gold-bright px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-deep transition-colors duration-300 hover:bg-deep hover:text-gold-bright active:scale-[0.995]"
                 >
-                  Requirement <span className="text-gold">*</span>
-                </label>
-                <textarea
-                  id="description"
-                  rows={4}
-                  value={formData.description}
-                  onChange={(e) => updateField('description', e.target.value)}
-                  placeholder="Number of students, what you manage on paper or Excel today, and what you want to fix first..."
-                  aria-invalid={Boolean(errors.description)}
-                  aria-describedby={errors.description ? 'description-error' : undefined}
-                  className={`${FIELD_BASE} resize-none ${
-                    errors.description ? 'border-red-500' : HAIRLINE
-                  }`}
-                />
-                {errorText('description-error', errors.description)}
+                  <span>Send on WhatsApp</span>
+                  <Send className="h-4 w-4 stroke-[2.2]" />
+                </button>
+                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                  Opens WhatsApp with your details
+                </p>
               </div>
-
-              <button
-                type="submit"
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-gold-bright px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-deep transition-colors duration-300 hover:bg-deep hover:text-gold-bright active:scale-[0.995]"
-              >
-                <span>Send project enquiry</span>
-                <Send className="h-4 w-4 stroke-[2.2]" />
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
+            </div>
+          </div>
+        </form>
+      )}
     </section>
   )
 }

@@ -1,77 +1,64 @@
 import React from 'react'
-import { ArrowUp, MapPin, ArrowUpRight, Check } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowUp, ArrowUpRight, MapPin, Check } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { NortheastMapBackdrop } from './NortheastMapBackdrop'
 
 const HAIRLINE = 'border-line/15'
 
 const EXPLORE_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Studio' },
-  { to: '/services', label: 'VidyaSetu ERP' },
+  { to: '/services', label: 'Projects' },
   { to: '/work', label: 'Selected Work' },
   { to: '/process', label: '5-Step Process' },
   { to: '/contact', label: 'Contact Us' },
 ]
 
 const BUILD_ITEMS: [string, string][] = [
-  ['VidyaSetu School ERP', '₹99,000 permanent licence — self-hosted, no renewal'],
-  ['Business & Cafe Websites', 'From ₹4,999 — fast, mobile-first, Google ready'],
-  ['School & College Websites', 'From ₹11,999 — academics, admissions & notices'],
-  ['Straight Terms', 'NDA, signed contract & staged payments'],
+  ['After Class', 'Deployed — campus discovery & RSVP platform'],
+  ['Flatzy Kolkata', 'Deployed — verified rentals & roommate discovery'],
+  ['Wyrcan Media', 'Deployed — digital atelier & creative media studio'],
+  ['Hospitality & Systems', 'QR menus, booking flows & bespoke web apps'],
 ]
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear()
+  const { pathname } = useLocation()
+  const showProjectCta = pathname !== '/contact'
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <footer className="relative bg-canvas text-ink" aria-label="Site footer">
-      {/* ─── Call to action band ─── */}
-      <div className={`relative overflow-hidden border-t px-4 pt-14 pb-12 sm:px-6 lg:px-8 ${HAIRLINE}`}>
-        <div
-          className="pointer-events-none absolute inset-0 bg-grid-pattern-dense opacity-60"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 mx-auto max-w-[1400px]">
-          <span className="mb-4 block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-            [ 03 — GET STARTED ]
-          </span>
-          <h3 className="max-w-[18ch] text-[clamp(1.9rem,5.4vw,3.6rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.04em] text-ink">
-            Put your school online with VidyaSetu ERP.
-          </h3>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            Pick a service, we build and deploy it — website, admissions, attendance, fees and your
-            branded Android app.
-          </p>
-
-          <div className={`mt-9 grid max-w-2xl gap-px border bg-line/15 sm:grid-cols-2 ${HAIRLINE}`}>
+    <footer className="relative overflow-hidden bg-canvas text-ink" aria-label="Site footer">
+      <NortheastMapBackdrop className="top-1/2 right-[-2%] w-[52%] max-w-[560px] -translate-y-1/2 !opacity-[0.22] dark:!opacity-[0.26]" />
+      {showProjectCta && (
+        <div className="relative z-10 border-t border-line/15">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-brand">
+                Start a conversation
+              </span>
+              <h3 className="mt-2 text-[clamp(1.6rem,3.4vw,2.5rem)] font-bold tracking-[-0.03em] text-ink">
+                Have a project in mind? Let&apos;s talk.
+              </h3>
+            </div>
             <Link
               to="/contact"
-              className="group flex items-center justify-between gap-3 bg-gold-bright px-6 py-4 text-xs font-bold uppercase tracking-wider text-deep transition-colors hover:bg-deep hover:text-gold-bright"
+              className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-canvas transition-colors duration-300 hover:bg-transparent hover:text-ink"
             >
-              <span>Start a project</span>
-              <ArrowUpRight className="h-4 w-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <Link
-              to="/services"
-              className={`group flex items-center justify-between gap-3 bg-canvas px-6 py-4 text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-canvas`}
-            >
-              <span>See all services</span>
-              <ArrowUpRight className="h-4 w-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Let&apos;s talk
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
-      </div>
-
+      )}
       {/* ─── Information cells ─── */}
-      <div className="mx-auto max-w-[1400px] px-4 pb-8 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-4 pb-8 sm:px-6 lg:px-8">
         <div className={`grid gap-px border bg-line/15 md:grid-cols-12 ${HAIRLINE}`}>
           {/* Brand */}
-          <div className="bg-canvas p-7 md:col-span-6">
+          <div className="bg-canvas/35 p-7 md:col-span-6">
             <Link to="/" className="group inline-flex items-center gap-3">
               <span className={`flex h-10 w-10 items-center justify-center overflow-hidden border bg-surface p-1 ${HAIRLINE}`}>
                 <img
@@ -89,10 +76,9 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
-              A bespoke digital design and software studio rooted in Northeast India. We build VidyaSetu
-              school management systems and fast, modern websites for growing institutions.
+              A bespoke digital design and software studio rooted in Northeast India. We build custom
+              web platforms, hospitality experiences, and fast, modern software for growing businesses.
             </p>
-
             <div className="mt-6 flex flex-wrap items-center gap-2 border-t pt-5 font-mono text-[11px] tracking-wider text-brand uppercase">
               <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
               <span>Imphal, Manipur · 7 Sisters, Northeast India</span>
@@ -100,7 +86,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Explore */}
-          <div className="bg-canvas p-7 md:col-span-3">
+          <div className="bg-canvas/35 p-7 md:col-span-3">
             <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
               Explore
             </h4>
@@ -120,7 +106,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* What we build */}
-          <div className="bg-canvas p-7 md:col-span-3">
+          <div className="bg-canvas/35 p-7 md:col-span-3">
             <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
               What We Build
             </h4>

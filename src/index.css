@@ -140,3 +140,24 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Booking card: the day on the front, the time on the back. */
+.flip-scene {
+  perspective: 1400px;
+}
+
+@keyframes flip-in {
+  from {
+    transform: rotateY(-92deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.flip-in {
+  transform-origin: left center;
+  animation: flip-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

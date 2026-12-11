@@ -87,25 +87,33 @@ export const Hero: React.FC = () => {
             {/* Own line on phones: .text-type is inline-block, so its changing width
                 otherwise re-wraps the whole headline on every typed character. */}
             <span className="block md:inline">
-              <TextType
-                as="span"
-                prefix="that "
-                text={['captivate.', 'convert.', 'scale.', 'endure.']}
-                textColors={[
-                  'var(--accent-cyan)',
-                  'var(--accent-gold-bright)',
-                  'var(--accent-teal)',
-                  'var(--accent-cyan)',
-                ]}
-                typingSpeed={75}
-                deletingSpeed={40}
-                pauseDuration={1800}
-                initialDelay={900}
-                typeEffect="fade"
-                cursorStyle="bar"
-                cursorColor="var(--accent-cyan)"
-                cursorGlide
-              />
+              <span className="text-ink">that </span>
+              <span
+                style={{
+                  WebkitTextFillColor: 'var(--color-canvas)',
+                  WebkitTextStrokeWidth: '2.5px',
+                  paintOrder: 'stroke fill',
+                }}
+              >
+                <TextType
+                  as="span"
+                  text={['captivate.', 'convert.', 'scale.', 'endure.']}
+                  textColors={[
+                    'var(--accent-cyan)',
+                    'var(--accent-gold-bright)',
+                    'var(--accent-teal)',
+                    'var(--accent-cyan)',
+                  ]}
+                  typingSpeed={75}
+                  deletingSpeed={40}
+                  pauseDuration={1800}
+                  initialDelay={900}
+                  typeEffect="fade"
+                  cursorStyle="bar"
+                  cursorColor="var(--accent-cyan)"
+                  cursorGlide
+                />
+              </span>
             </span>
           </motion.h1>
         </motion.div>
@@ -185,7 +193,7 @@ export const Hero: React.FC = () => {
           {/* Cell footer */}
           <div className="relative z-10 flex items-center justify-between gap-4">
             <span className="text-[11px] text-muted">
-              Crafting digital flagships &amp; apps for brands.
+              Digital flagships, built to last.
             </span>
             <span className="hidden font-mono text-[10px] tracking-wider text-muted uppercase sm:inline">
               Artisan Technology
@@ -205,9 +213,8 @@ export const Hero: React.FC = () => {
               variants={FADE_UP}
               className="max-w-lg text-lg leading-snug text-ink sm:text-xl"
             >
-              From iconic brand flagships to high-performance web applications and digital
-              platforms — Mabbelle Studios crafts tailor-made digital experiences that turn
-              visitors into loyal customers.
+              Websites, web apps and digital products — built for brands that want to be taken
+              seriously.
             </motion.p>
 
             <motion.div

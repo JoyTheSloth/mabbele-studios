@@ -27,74 +27,73 @@ interface NavLink {
   panel?: MenuPanel
 }
 
-/** Mirrors the three offering cards plus the ERP add-ons quoted on the Services page. */
-const SERVICES_PANEL: MenuPanel = {
+/** Mirrors the three project cards on the Projects page. No prices anywhere. */
+const PROJECTS_PANEL: MenuPanel = {
   entries: [
     {
-      title: 'VidyaSetu School ERP',
-      meta: '₹99,000',
-      blurb: 'Permanent licence. Admissions, attendance, exams and fees — self-hosted, no renewal.',
-      to: '/services/vidyasetu-erp',
+      title: 'After Class',
+      meta: 'Deployed',
+      blurb: 'Campus discovery & RSVP platform built for Amity University Kolkata.',
+      to: '/services/after-class',
     },
     {
-      title: 'Custom Business or Cafe Website',
-      meta: 'From ₹4,999',
-      blurb: 'Menu or services pages, gallery, Google Maps, enquiry and one-tap WhatsApp contact.',
-      to: '/services/business-cafe-website',
+      title: 'Wyrcan Media',
+      meta: 'Deployed',
+      blurb: 'Digital atelier & creative media studio with interactive motion.',
+      to: '/services/wyrcan-media',
     },
     {
-      title: 'Custom School or College Website',
-      meta: 'From ₹11,999',
-      blurb: 'Academics, admissions, faculty, notices and prospectus download — Google ready.',
-      to: '/services/school-college-website',
+      title: 'Flatzy Kolkata',
+      meta: 'Deployed',
+      blurb: 'A deployed property project for flats in Kolkata.',
+      to: '/services/flatzy-kolkata',
     },
     {
-      title: 'Setup, Training & Hosting',
-      meta: 'Optional',
-      blurb: '₹15,000 setup, ₹10,000 staff training. Hosting managed by us or on your own server.',
-      to: '/services/vidyasetu-erp',
+      title: 'MOKSA Coffee House',
+      meta: 'Sample',
+      blurb: 'Elevated coffee house experience with online seat & room reservations.',
+      to: '/services/moksa-coffee-house',
     },
   ],
-  footerLabel: 'All services',
+  footerLabel: 'All projects',
   footerTo: '/services',
 }
 
 const WORK_PANEL: MenuPanel = {
   entries: [
     {
-      title: 'VidyaSetu School ERP',
-      meta: 'Live ERP',
-      blurb: 'Institutional website, admissions, attendance, fees and role-based portals.',
-      to: '/work#vidyasetu',
+      title: 'Custom-coded websites',
+      meta: 'Website',
+      blurb: 'Hand-built in React, not a rented theme.',
+      to: '/work',
     },
     {
-      title: 'MOKSA Coffee House',
-      meta: 'Cafe Demo',
-      blurb: 'Editorial specialty cafe site with filterable menu, rooms and live open hours.',
-      to: '/work#moksa',
+      title: 'Café & restaurant pages',
+      meta: 'Website',
+      blurb: 'Hours, photographs, directions and the menu.',
+      to: '/work',
     },
     {
-      title: 'Lazeez-a-Gulmarg',
-      meta: 'Menu Card',
-      blurb: 'Printed-style digital menu card across four cuisines with dish photography.',
-      to: '/work#lazeez',
+      title: 'Clinic & physician booking',
+      meta: 'Booking',
+      blurb: 'Doctor profiles and real appointment slots.',
+      to: '/work',
     },
     {
-      title: 'Hamlet Restaurant & Tea Room',
-      meta: 'Tea Room',
-      blurb: 'Inline vector landscape hero, live house hours and flipbook menus.',
-      to: '/work#hamlet',
+      title: 'Salon & beauty parlour',
+      meta: 'Booking',
+      blurb: 'Service menu with booking and WhatsApp confirmation.',
+      to: '/work',
     },
   ],
-  footerLabel: 'Open the live ERP portal',
-  footerTo: 'https://vidya-setu-kappa.vercel.app/',
-  footerExternal: true,
+  footerLabel: 'Explore all capabilities',
+  footerTo: '/work',
 }
 
 const NAV_LINKS: NavLink[] = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
-  { name: 'Services', path: '/services', panel: SERVICES_PANEL },
+  { name: 'Projects', path: '/services', panel: PROJECTS_PANEL },
   { name: 'Work', path: '/work', panel: WORK_PANEL },
   { name: 'Process', path: '/process' },
   { name: 'Contact', path: '/contact' },
@@ -287,21 +286,13 @@ export const Navbar: React.FC = () => {
         {/* Right cluster: theme, CTA, hamburger */}
         <div className="ml-auto flex items-stretch">
           <div className={`flex items-center border-l px-2 ${HAIRLINE}`}>
-            <ThemeToggle className="rounded-none border-0 p-1.5" />
+            <ThemeToggle className="flex h-10 w-10 items-center justify-center rounded-none border-0 p-1.5" />
           </div>
-
-          <Link
-            to="/contact"
-            className={`hidden items-center gap-2 border-l bg-gold-bright px-5 text-[13px] font-bold uppercase tracking-wider text-deep transition-colors hover:bg-brand hover:text-canvas md:flex ${HAIRLINE}`}
-          >
-            <span>Start a project</span>
-            <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5]" />
-          </Link>
 
           <div className={`flex items-center border-l px-2 md:hidden ${HAIRLINE}`}>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-none p-1.5 text-ink transition-all duration-200 hover:bg-line/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-none p-1.5 text-ink transition-all duration-200 hover:bg-line/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-95"
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -336,14 +327,6 @@ export const Navbar: React.FC = () => {
                   </Link>
                 )
               })}
-
-              <Link
-                to="/contact"
-                className={`flex items-center justify-between border-t bg-gold-bright px-5 py-3.5 text-[13px] font-bold uppercase tracking-wider text-deep ${HAIRLINE}`}
-              >
-                <span>Start a project</span>
-                <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
-              </Link>
             </div>
           </motion.div>
         )}

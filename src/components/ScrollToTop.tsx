@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getLenis } from './SmoothScroll'
-import { getOffer } from '../data/offers'
+import { getProject } from '../data/projects'
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/': {
@@ -15,24 +15,24 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
       'Meet Mabbelle Studios: a bespoke design and software engineering studio in Imphal building custom school ERP systems and modern websites.',
   },
   '/services': {
-    title: 'Services & Pricing — VidyaSetu ERP & Custom Websites | Mabbelle Studios',
+    title: 'Projects — Deployed Work by Mabbelle Studios',
     description:
-      'Transparent pricing for VidyaSetu School ERP (₹99,000 permanent licence), Custom Business/Cafe Websites (from ₹4,999), and School Websites (from ₹11,999).',
+      'Deployed projects and sample builds by Mabbelle Studios: VidyaSetu School ERP, After Class, Flatzy Kolkata and two concept studies.',
   },
   '/work': {
-    title: 'Selected Work & Live Demos — Mabbelle Studios',
+    title: 'Selected Work & Concept Studies — Mabbelle Studios',
     description:
-      'Explore live deployments and sample builds by Mabbelle Studios, including VidyaSetu School ERP, MOKSA Coffee House, Lazeez-a-Gulmarg, and Hamlet Tea Room.',
+      'Live deployments and sample builds by Mabbelle Studios, including VidyaSetu School ERP, After Class, Flatzy Kolkata, MOKSA Coffee House and Hamlet Tea Room.',
   },
   '/process': {
     title: 'How We Work — 4-Phase Process & Straight Terms | Mabbelle Studios',
     description:
-      'Discover how Mabbelle Studios scopes, designs, builds, and launches websites and school software with a mutual NDA, plain contract, and milestone payments.',
+      'How Mabbelle Studios scopes, designs, builds and launches school software and websites, with a mutual NDA and a plain-language contract.',
   },
   '/contact': {
     title: 'Start a Project — Contact Mabbelle Studios',
     description:
-      'Send your project brief for VidyaSetu School ERP or a custom website and get an honest quote and timeline within one working day.',
+      'Send your project brief and get an honest reply and timeline within one working day.',
   },
 }
 
@@ -43,11 +43,11 @@ export function ScrollToTop() {
     let meta = ROUTE_META[pathname]
     if (!meta && pathname.startsWith('/services/')) {
       const slug = pathname.replace('/services/', '')
-      const offer = getOffer(slug)
-      if (offer) {
+      const project = getProject(slug)
+      if (project) {
         meta = {
-          title: `${offer.title} (${offer.price}) — Mabbelle Studios`,
-          description: offer.summary,
+          title: `${project.title} — ${project.status} project | Mabbelle Studios`,
+          description: project.summary,
         }
       }
     }

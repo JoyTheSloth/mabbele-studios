@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kangla — Imphal, Manipur</title>
+<meta name="description" content="The old fort at Imphal. Brick, moat, coronation hall, the Kangla Sha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--oxblood:#5c1e14;--oxblood-deep:#3d110a;--gold:#c9a44a;--gold-dim:#a08336;--cream:#f0e8d8;--cream-dim:#c8bda6;--charcoal:#1e1a16;--rule:rgba(201,164,74,.18);--serif:'Fraunces',serif;--grot:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--charcoal);color:var(--cream);font-family:var(--grot);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--cream)}
+::selection{background:var(--gold);color:var(--charcoal)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.label{font-family:var(--grot);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px}
+
+/* scroll progress — thin gold line */
+.prog{position:fixed;top:0;left:0;height:1px;background:var(--gold);width:0;z-index:99}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(30,26,22,.95) 0%,rgba(30,26,22,0) 100%);pointer-events:none}
+header>*{pointer-events:auto}
+header .wordmark{font-family:var(--serif);font-size:1.1rem;color:var(--cream)}
+header nav{display:flex;gap:28px;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+header nav a{color:var(--gold-dim)}
+header nav a:hover{color:var(--cream)}
+
+/* hero — asymmetric split */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+.hero-left{padding:140px clamp(20px,4vw,48px) 80px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-left h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:300;line-height:1.05;letter-spacing:-.02em}
+.hero-left h1 em{font-style:italic;color:var(--gold);font-weight:300}
+.hero-left p{margin-top:24px;max-width:38ch;color:var(--cream-dim);font-size:14.5px;line-height:1.8}
+.hero-right{position:relative;min-height:100vh;overflow:hidden;background:var(--oxblood-deep)}
+.hero-right img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.hero-right::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--charcoal) 0%,transparent 30%),linear-gradient(0deg,var(--charcoal) 0%,transparent 40%)}
+.hero-num{position:absolute;bottom:40px;right:40px;font-family:var(--serif);font-size:clamp(4rem,10vw,8rem);color:var(--gold);opacity:.15;line-height:1}
+
+/* ruled sections */
+.sec{padding:100px 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:22ch}
+.sec-num{font-family:var(--serif);font-size:clamp(3rem,7vw,5rem);color:var(--oxblood);opacity:.3;line-height:1;font-weight:600}
+
+/* two-col editorial */
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.editorial .img{aspect-ratio:4/5;overflow:hidden;background:var(--oxblood-deep)}
+.editorial .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.editorial .img:hover img{transform:scale(1.03)}
+.editorial .txt p{color:var(--cream-dim);margin-bottom:18px}
+
+/* timeline */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--rule)}
+.tl-item{margin-bottom:40px;position:relative}
+.tl-item::before{content:"";position:absolute;left:-35px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:2px solid var(--charcoal)}
+.tl-item .yr{font-family:var(--serif);font-size:1.4rem;color:var(--gold);margin-bottom:4px}
+.tl-item p{color:var(--cream-dim);font-size:14px;max-width:48ch}
+
+/* cards — staggered */
+.stagger{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.stagger .card{border-top:2px solid var(--oxblood);padding-top:20px}
+.stagger .card:nth-child(2){margin-top:40px}
+.stagger .card:nth-child(3){margin-top:80px}
+.stagger .card h3{font-size:1.2rem;margin-bottom:10px}
+.stagger .card p{color:var(--cream-dim);font-size:13.5px}
+
+/* quote */
+.quote{padding:120px 0;text-align:center;border-top:1px solid var(--rule)}
+.quote blockquote{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.6rem);font-weight:300;font-style:italic;line-height:1.4;max-width:28ch;margin:0 auto;color:var(--cream)}
+.quote cite{display:block;margin-top:32px;font-family:var(--grot);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-style:normal}
+
+/* footer */
+footer{border-top:1px solid var(--rule);padding:60px 0 40px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:20px}
+footer .wordmark{font-family:var(--serif);font-size:1.4rem}
+footer .note{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+@media(max-width:780px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:50vh}
+  .editorial{grid-template-columns:1fr}
+  .stagger{grid-template-columns:1fr}
+  .stagger .card:nth-child(n){margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<header>
+  <div class="wordmark">Kangla</div>
+  <nav>
+    <a href="#fort">The Fort</a>
+    <a href="#sha">Kangla Sha</a>
+    <a href="#hall">Coronation</a>
+    <a href="#1891">1891</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="label">Imphal · Manipur · 33.9°N 79.8°E</div>
+    <h1>The fort<br>that <em>kept</em><br>a kingdom.</h1>
+    <p>Two thousand years of Meitei sovereignty inside a brick wall. A moat, a gate, a coronation hall, and two dragons standing at the entrance — the Kangla Sha, carved in brick, watching west.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-num">01</div>
+  </div>
+</section>
+
+<section class="sec" id="fort">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Not a monument.<br>A working seat of power.</h2>
+      <div class="sec-num">02</div>
+    </div>
+    <div class="editorial">
+      <div class="txt">
+        <p>Kangla was not built to be admired. It was built to govern. From the coronation hall inside, Meitei kings ruled the valley for centuries — signing treaties, holding court, receiving ambassadors from Burma and from the British.</p>
+        <p>The wall was repaired after every flood. The moat was dredged every year before the monsoon. The gate was opened at dawn and sealed at dusk. This was infrastructure, not archaeology.</p>
+        <p>When the British took it in 1891, they did not preserve it. They used it as a barracks, then a hospital, then a parade ground. The fort waited for seventy years before it was returned.</p>
+      </div>
+      <div class="img"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=80" alt="Fort wall in evening light" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sha">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Two dragons<br>at the western gate.</h2>
+      <div class="sec-num">03</div>
+    </div>
+    <div class="stagger">
+      <div class="card">
+        <h3>The Sha</h3>
+        <p>Part lion, part dragon, part serpent — the Kangla Sha is a composite guardian, carved in brick and painted in ochre. It has no fixed form; each generation rebuilds it slightly differently.</p>
+      </div>
+      <div class="card">
+        <h3>The Gate</h3>
+        <p>The western entrance faces Imphal city. Two Sha flank it. The gate was the ceremonial entrance — not the working one. Kings entered through here during coronation processions.</p>
+      </div>
+      <div class="card">
+        <h3>The Meaning</h3>
+        <p>In Meitei cosmology, the Sha guards not against armies but against chaos. It is a boundary between order and disorder, between the fort's interior and the world outside.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hall">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Coronation Hall.</h2>
+      <div class="sec-num">04</div>
+    </div>
+    <div class="editorial">
+      <div class="img"><img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=900&q=80" alt="Carved wooden interior" loading="lazy"></div>
+      <div class="txt">
+        <p>The hall is a timber structure with a stepped roof, rebuilt several times. The columns are carved with lotus and dragon motifs. The floor is raised on a stone plinth — the king sat on a raised dais at the north end.</p>
+        <p>Coronations were not private affairs. The entire valley was invited. People walked from Ziro, from Sohra, from across the hills. The king was carried on a palanquin from the western gate to the hall.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="1891">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>1891.</h2>
+      <div class="sec-num">05</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="yr">March 1891</div>
+        <p>The Anglo-Manipur War begins. British forces march from Tamu toward Imphal. Meitei soldiers defend the fort.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">April 1891</div>
+        <p>Imphal falls. Yuvraj Tikendrajit and General Thangal are captured inside the fort. They are hanged on April 13 in front of the Kangla Sha.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1891–1949</div>
+        <p>Kangla is occupied by British troops, then by the Indian Army. The fort is not returned to the people until 2004.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">November 2004</div>
+        <p>Prime Minister Manmohan Singh hands Kangla back to the people of Manipur. The Sha is rebuilt. The gate is opened.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>"The fort was not lost in 1891. It was taken. There is a difference."</blockquote>
+    <cite>— A Meitei elder, Imphal</cite>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="label">Visiting</div>
+    <p style="color:var(--cream-dim);max-width:52ch;font-size:14.5px">Kangla is open to the public daily, 6am–5pm. Entry is free. The western gate is the main entrance. The coronation hall, the Sha, and the museum are all within walking distance of each other. Guides are available at the gate.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:20px">
+    <div class="wordmark">Kangla</div>
+    <div class="note">Imphal West · Manipur · India</div>
+  </div>
+</footer>
+
+<script>
+// scroll progress
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const p=s.scrollTop/(s.scrollHeight-s.clientHeight);
+  document.getElementById('prog').style.width=(p*100)+'%';
+},{passive:true});
+</script>
+
+</body>
+</html>

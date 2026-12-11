@@ -5,25 +5,26 @@ import { ArrowUpRight } from 'lucide-react'
 
 export const WorkPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
-      {/* Main Work portfolio component with interactive case study modal */}
+    <div className="min-h-screen bg-canvas">
       <Work />
 
       {/* Next page teaser */}
-      <section className="py-20 border-t border-line/10 bg-surface">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <section className="border-t border-ink/10 bg-canvas text-ink">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-16 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <span className="font-mono text-xs text-muted uppercase tracking-wider">How We Work</span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-ink mt-1">
-              Read About Our Step-by-Step Process
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
+              02 // Process
+            </span>
+            <h3 className="mt-2 font-mono text-[clamp(1.6rem,3.4vw,2.4rem)] font-bold leading-tight tracking-[-0.03em]">
+              How the work gets made
             </h3>
           </div>
           <Link
             to="/process"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-deep text-white hover:bg-brand transition-colors"
+            className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-canvas transition-colors duration-300 hover:bg-transparent hover:text-ink"
           >
-            Explore Process
-            <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+            Explore process
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </section>

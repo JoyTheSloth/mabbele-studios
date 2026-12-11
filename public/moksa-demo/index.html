@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOKSA⁰¹ — An Elevated Coffee Experience · Imphal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#f5efe6;--espresso:#4a2518;--terra:#b23d1e;--blush:#eadfd8;--ink:#2d1810;--muted:#6e564c;--line:rgba(74,37,24,.12);--display:'Bagel Fat One',cursive;--chunky:'Bagel Fat One',cursive;--sans:'Plus Jakarta Sans',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* ── Navbar ── */
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,5vw,64px);background:rgba(245,239,230,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--display);font-size:22px;font-weight:700;color:var(--espresso)}
+  .brand sup{font-size:11px;color:var(--terra)}
+  .links{display:flex;gap:24px;align-items:center;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .links a:hover{color:var(--espresso)}
+  .nav-cta{background:var(--terra);color:#fff;padding:9px 20px;border-radius:999px;font-size:12px;font-weight:600}
+  @media(max-width:760px){.links a:not(.nav-cta){display:none}}
+
+  /* ── Hero (exact coffeelo composition) ── */
+  .hero{width:100%;padding:28px clamp(16px,3vw,42px) 16px;position:relative;overflow:hidden}
+  .hero-dots{position:absolute;top:0;right:0;width:45%;height:100%;pointer-events:none;background-image:radial-gradient(rgba(74,37,24,.12) 1px,transparent 1px);background-size:18px 18px;opacity:.55}
+  .hero-ribbon{position:absolute;left:0;right:0;bottom:10px;width:100%;height:280px;pointer-events:none;z-index:1}
+  .hero-headline{position:relative;z-index:1;text-align:center;color:#5a2818}
+  .hero-line1{display:flex;align-items:baseline;justify-content:center;gap:clamp(14px,2.2vw,28px);flex-wrap:wrap}
+  .hero-kicker{font-family:var(--chunky);font-size:clamp(1.8rem,3.8vw,3.4rem);font-weight:400;color:#5a2818;letter-spacing:.01em}
+  .hero-coffee{font-family:var(--chunky);font-size:clamp(4.6rem,13.8vw,12.2rem);font-weight:400;line-height:.82;color:#5a2818;letter-spacing:-.01em}
+  .hero-exp{font-family:var(--chunky);font-size:clamp(4.8rem,15.2vw,13.5rem);font-weight:400;line-height:.84;color:#5a2818;letter-spacing:-.01em}
+  .hero-stage{position:relative;display:grid;grid-template-columns:250px 1fr 250px;align-items:end;gap:16px;margin-top:-165px;z-index:2;max-width:1320px;margin-left:auto;margin-right:auto}
+  .hero-note{text-align:left;padding-bottom:44px}
+  .hero-note b{display:block;font-family:var(--display);font-size:26px;font-weight:400;color:var(--espresso);margin-bottom:6px;line-height:1.1}
+  .hero-note p{font-size:13px;color:var(--muted);line-height:1.55}
+  .hero-center{position:relative;display:flex;justify-content:center;align-items:flex-end}
+  .hero-cup{width:min(520px,86vw);display:block;transform:rotate(8deg);filter:drop-shadow(0 24px 36px rgba(74,37,24,.22))}
+  .order-badge{position:absolute;left:10%;bottom:24px;z-index:3;width:138px;height:138px;color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--chunky);font-size:24px;font-weight:400;line-height:1.02;transform:rotate(-12deg);transition:transform .2s;filter:drop-shadow(0 12px 24px rgba(178,61,30,.34))}
+  .order-badge svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .order-badge:hover{transform:rotate(-4deg) scale(1.06)}
+  @media(max-width:860px){.hero-stage{grid-template-columns:1fr;margin-top:-36px;justify-items:center}.hero-note{text-align:center;padding-bottom:8px}.order-badge{left:6%;bottom:12px;width:86px;height:86px;font-size:14px}}
+
+  /* ── Wavy Terracotta Band (exact coffeelo layout) ── */
+  .terra-wrap{position:relative;margin-top:-20px}
+  .wave-top,.wave-bot{display:block;width:100%;height:clamp(64px,9vw,120px)}
+  .terra-band{background:var(--terra);color:#fff;padding:0 clamp(20px,5vw,64px) 6px 0;position:relative;overflow:visible}
+  .terra-inner{width:100%;display:grid;grid-template-columns:min(440px,42vw) 1fr;gap:32px;align-items:center;position:relative}
+  .terra-hand-wrap{position:relative;margin-top:-145px;margin-bottom:-85px;margin-left:0;z-index:3}
+  .terra-hand{width:min(520px,100%);display:block;transform:rotate(6deg) translateX(-18px);filter:drop-shadow(0 22px 32px rgba(0,0,0,.28))}
+  .terra-dots{width:130px;height:60px;margin:-18px 0 0 88px;background-image:radial-gradient(rgba(255,255,255,.32) 3px,transparent 3px);background-size:22px 22px}
+  .terra-copy{display:flex;flex-direction:column;gap:28px}
+  .terra-copy h2{font-family:var(--chunky);font-weight:400;font-size:clamp(3rem,5.8vw,4.8rem);line-height:1.02}
+  .terra-copy p{font-size:14.5px;color:rgba(255,255,255,.92);max-width:44ch;align-self:flex-end;margin-right:clamp(0px,4vw,60px)}
+  @media(max-width:860px){.terra-inner{grid-template-columns:1fr}.terra-hand-wrap{margin:-40px auto 0}.terra-copy p{align-self:flex-start;margin-right:0}}
+
+  /* ── Curated for Refined Palates ── */
+  .wrap{max-width:1200px;margin:0 auto;padding:72px clamp(20px,5vw,64px)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+  .sec-title{font-family:var(--chunky);font-weight:400;font-size:clamp(2.6rem,5vw,3.8rem);color:var(--espresso);line-height:1.05}
+  .curated-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  .curated-head p{color:var(--muted);max-width:34ch;font-size:13.5px}
+  .curated-head h2{font-family:var(--chunky);font-weight:400;font-size:clamp(2.8rem,5.2vw,4.2rem);color:var(--espresso);line-height:1.02;text-align:right}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:920px;margin:0 auto;align-items:center}
+  .drink-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 16px 34px -18px rgba(74,37,24,.22);position:relative;overflow:visible}
+  .drink-card.featured{transform:translateY(-14px);box-shadow:0 24px 44px -18px rgba(74,37,24,.28)}
+  .foam-box{position:relative;aspect-ratio:1.15/1;border-radius:12px;background-size:cover;background-position:center;overflow:visible}
+  .drink-cup{position:absolute;left:-6%;bottom:-22px;width:62%;aspect-ratio:3/4;background-image:url('/images/moksa/trio.webp');background-repeat:no-repeat;background-size:310% auto;transform:rotate(-8deg);filter:drop-shadow(0 12px 18px rgba(74,37,24,.25))}
+  .drink-card.featured .drink-cup{width:68%;bottom:-14px;top:-28px;height:auto}
+  .price-pill{position:absolute;top:-12px;left:-10px;z-index:3;background:var(--terra);color:#fff;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 6px 14px rgba(178,61,30,.28)}
+  .plus-abs{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+  .drink-card.featured .plus-abs{width:36px;height:36px;font-size:19px}
+  .drink-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:16px;padding:4px 6px 6px}
+  .drink-card.featured .drink-foot{justify-content:space-between;margin-top:18px}
+  .drink-foot h3{font-family:var(--chunky);font-weight:400;font-size:18px;color:var(--espresso);line-height:1.1}
+  .price-inline{background:var(--terra);color:#fff;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700}
+  @media(max-width:860px){.cards{grid-template-columns:1fr;gap:36px}.curated-head h2{text-align:left}.drink-card.featured{transform:none}}
+
+  /* ── Moments Worth Returning For (exact coffeelo layout) ── */
+  .moments{background:var(--blush);border-radius:44px;padding:clamp(40px,5vw,64px) clamp(20px,4vw,48px);text-align:center;position:relative;overflow:hidden}
+  .moments-stage{position:relative;max-width:860px;height:540px;margin:24px auto 0;display:grid;place-items:center}
+  .moments-cup{width:min(460px,84vw);position:relative;z-index:2;filter:drop-shadow(0 18px 28px rgba(74,37,24,.18))}
+  .rev{position:absolute;z-index:3;width:270px;background:rgba(247,243,239,.88);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;text-align:left;box-shadow:0 10px 26px -14px rgba(74,37,24,.18)}
+  .rev.tl{top:14px;left:12%}
+  .rev.bl{bottom:46px;left:4%}
+  .rev.tr{top:26px;right:6%}
+  .rev.br{bottom:6px;right:10%}
+  .rev-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .rev-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0}
+  .rev-pill{display:inline-block;background:#6c3322;color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.2}
+  .rev-stars{display:block;color:#e09f3e;font-size:11px;letter-spacing:1px;margin-top:2px}
+  .rev p{font-size:12px;color:var(--ink);line-height:1.5}
+  @media(max-width:860px){.moments-stage{height:auto;display:grid;gap:16px}.rev{position:static;width:100%}}
+
+  /* ── Booking ── */
+  .booking-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+  .booking-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:18px;padding:28px;background:#fff;box-shadow:0 16px 36px -18px rgba(74,37,24,.2)}
+  .booking-form label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .booking-form input,.booking-form select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:13px}
+  .booking-btn{grid-column:1 / -1;background:var(--terra);color:#fff;border:0;padding:14px;border-radius:999px;font-family:var(--display);font-size:14px;font-weight:600;cursor:pointer}
+  .ticket{grid-column:1 / -1;border:1px dashed var(--terra);border-radius:10px;padding:14px;background:rgba(178,61,30,.08);display:none;font-size:12.5px}
+  .ticket b{color:var(--terra);display:block;margin-bottom:3px}
+  @media(max-width:860px){.booking-wrap,.booking-form{grid-template-columns:1fr}}
+  .sig-band{position:relative;width:100%;padding:72px 0 0 clamp(20px,6vw,96px);display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:visible}
+  .sig-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .sig-left{position:relative;z-index:2;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:48px}
+  .sig-band h2{font-family:var(--chunky);font-weight:400;font-size:clamp(3.2rem,6.8vw,5.6rem);line-height:.96;color:#5a2818}
+  .sig-hand{position:relative;z-index:2;width:min(460px,48vw);display:block;margin-bottom:-55px;transform:translateX(14px);filter:drop-shadow(0 20px 30px rgba(74,37,24,.24))}
+  @media(max-width:760px){.sig-band{flex-direction:column;align-items:flex-start}.sig-hand{align-self:flex-end;width:min(300px,78vw);margin-bottom:-24px}}
+  .wave-foot{display:block;width:100%;height:clamp(60px,8vw,100px);margin-top:24px}
+  .espresso-footer{background:#361a12;color:#f5efe6;padding:12px clamp(20px,5vw,64px) 0;overflow:hidden}
+  .foot-wordmark{font-family:var(--sans);font-size:clamp(5rem,19vw,17rem);font-weight:700;line-height:.88;color:#914632;text-align:center;letter-spacing:-.04em;margin-bottom:28px}
+  .foot-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;border-top:1px solid rgba(245,239,230,.16);padding-top:28px;font-size:12.5px;color:rgba(245,239,230,.78)}
+  .foot-col{display:grid;gap:10px;align-content:start}
+  .foot-col a:hover{color:#fff}
+  .bean-pile{position:relative;max-width:520px;height:150px;margin:24px auto 0}
+  .bean{position:absolute;display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:999px;border:4px solid #6b4c3b;background:#2b130d;color:#f5efe6;font-size:14px;font-weight:500;transition:transform .2s,border-color .2s}
+  .bean:hover{border-color:var(--terra);transform:scale(1.06)!important}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <a href="#" class="brand">MOKSA<sup>01</sup></a>
+    <nav class="links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#collection">Collection</a>
+      <a href="#moments">Moments</a>
+      <a href="#reserve" class="nav-cta">Reserve</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <svg class="hero-ribbon" viewBox="0 0 1200 280" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 40 C160 40, 220 220, 420 230 C640 240, 740 160, 1220 20" stroke="#d6a88c" stroke-width="3" opacity=".65"/>
+    </svg>
+
+    <div class="hero-headline">
+      <div class="hero-line1">
+        <span class="hero-kicker">An Elevated</span>
+        <span class="hero-coffee">Coffee</span>
+      </div>
+      <div class="hero-exp">Experience</div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-note">
+        <b>Single-Origin</b>
+        <p>Notes of cacao, caramel, and stone fruit — slow roasted in small batches and brewed to order in Paona Bazaar, Imphal.</p>
+      </div>
+      <div class="hero-center">
+        <a href="#reserve" class="order-badge">
+          <svg viewBox="0 0 120 120" fill="#b23d1e" aria-hidden="true"><path d="M60 4 C68 4 71 12 78 14 C86 16 93 10 99 16 C105 22 99 29 102 37 C104 44 114 47 114 55 C114 63 106 67 104 75 C102 83 108 90 102 96 C96 102 89 96 81 99 C74 101 71 111 63 111 C55 111 51 103 43 101 C35 99 28 105 22 99 C16 93 22 86 19 78 C17 71 7 68 7 60 C7 52 15 48 17 40 C19 32 13 25 19 19 C25 13 32 19 40 16 C47 14 50 4 60 4Z"/></svg>
+          Order<br>now
+        </a>
+        <img class="hero-cup" src="/images/moksa/hero-splash.webp" alt="Iced coffee splash at MOKSA">
+      </div>
+      <div class="hero-note" style="text-align:right;align-self:start;padding-top:250px">
+        <b>Slow Coffee, Loud Music</b>
+        <p>Pour-overs, cold brews, and vinyl listening rooms open Tuesday through Sunday till 11 PM.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="terra-wrap" id="philosophy">
+    <svg class="wave-top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 C180,95 360,115 540,42 C720,-28 920,100 1160,68 C1300,50 1380,10 1440,24 L1440,120 L0,120 Z" fill="#b23d1e"/>
+    </svg>
+    <section class="terra-band">
+      <div class="terra-inner">
+        <div class="terra-hand-wrap">
+          <img class="terra-hand" src="/images/moksa/hand-latte.webp" alt="Hand-crafted iced latte">
+          <div class="terra-dots" aria-hidden="true"></div>
+        </div>
+        <div class="terra-copy">
+          <h2>Crafted Beyond<br>the Ordinary</h2>
+          <p>Every bean is thoughtfully sourced, expertly roasted, and meticulously brewed to celebrate the art of exceptional coffee. Designed for those who appreciate quiet luxury in every sip.</p>
+        </div>
+      </div>
+    </section>
+    <svg class="wave-bot" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,88 C260,125 460,5 700,12 C940,18 1140,115 1440,48 L1440,0 L0,0 Z" fill="#b23d1e"/>
+    </svg>
+  </div>
+
+  <section class="wrap" id="collection">
+    <div class="curated-head">
+      <p>A rich, chilled coffee made with carefully selected ingredients for bold flavor in every sip.</p>
+      <h2>Curated for<br>Refined Palates</h2>
+    </div>
+    <div class="cards">
+      <div class="drink-card">
+        <span class="price-pill">₹240</span>
+        <div class="foam-box" style="background-image:url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80')">
+          <a href="#reserve" class="plus-abs">+</a>
+          <div class="drink-cup" style="background-position:2% 55%"></div>
+        </div>
+        <div class="drink-foot"><h3>Caramel<br>Macchiato</h3></div>
+      </div>
+
+      <div class="drink-card featured">
+        <div class="foam-box" style="background-image:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80')">
+          <a href="#reserve" class="plus-abs">+</a>
+          <div class="drink-cup" style="background-position:50% 45%"></div>
+        </div>
+        <div class="drink-foot"><h3>Mocha<br>Bliss</h3><span class="price-inline">₹260</span></div>
+      </div>
+
+      <div class="drink-card">
+        <span class="price-pill">₹250</span>
+        <div class="foam-box" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80')">
+          <a href="#reserve" class="plus-abs">+</a>
+          <div class="drink-cup" style="background-position:98% 55%"></div>
+        </div>
+        <div class="drink-foot"><h3>Vanilla<br>Cream</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="moments" style="padding:10px clamp(16px,2.2vw,28px) 64px">
+    <div class="moments">
+      <h2 class="sec-title">Moments Worth<br>Returning For</h2>
+      <div class="moments-stage">
+        <img class="moments-cup" src="/images/moksa/moments-cup.webp" alt="Iced latte at MOKSA">
+        <div class="rev tl">
+          <div class="rev-head">
+            <img class="rev-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Isabella M.">
+            <div><span class="rev-pill">Isabella M.</span><span class="rev-stars">★★★★★</span></div>
+          </div>
+          <p>Every detail feels intentional—from the atmosphere to the final sip. Truly exceptional.</p>
+        </div>
+        <div class="rev bl">
+          <div class="rev-head">
+            <img class="rev-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Sophia Hayes">
+            <div><span class="rev-pill">Sophia Hayes</span><span class="rev-stars">★★★★★</span></div>
+          </div>
+          <p>A destination for people who truly appreciate specialty coffee. Every detail is thoughtfully considered.</p>
+        </div>
+        <div class="rev tr">
+          <div class="rev-head">
+            <img class="rev-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt="Amelia Rhodes">
+            <div><span class="rev-pill">Amelia Rhodes</span><span class="rev-stars">★★★★★</span></div>
+          </div>
+          <p>Every detail feels intentional—from the atmosphere to the final sip. Truly exceptional.</p>
+        </div>
+        <div class="rev br">
+          <div class="rev-head">
+            <img class="rev-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Daniel Foster">
+            <div><span class="rev-pill">Daniel Foster</span><span class="rev-stars">★★★★★</span></div>
+          </div>
+          <p>Quiet luxury in its purest form. Sophisticated flavors without unnecessary complexity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="reserve">
+    <div class="booking-wrap">
+      <div>
+        <h2 class="sec-title">Book a seat</h2>
+        <p style="color:var(--muted);margin-top:10px;max-width:40ch">Reserve a spot at the East Bar for morning pour-overs, the Hi-Fi Corner for evening vinyl sessions, or the Rooftop deck.</p>
+        <p style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)">Paona Bazaar · Imphal · Open till 23:00</p>
+      </div>
+      <form class="booking-form" onsubmit="bookMoksa(event)">
+        <div><label for="mName">Name</label><input id="mName" type="text" placeholder="Your name" required></div>
+        <div><label for="mRoom">Room</label><select id="mRoom" required><option value="The East Bar">01 · The East Bar</option><option value="The Hi-Fi Corner">02 · The Hi-Fi Corner</option><option value="The Rooftop">03 · The Rooftop</option></select></div>
+        <div><label for="mDate">Date</label><input id="mDate" type="date" required></div>
+        <div><label for="mTime">Time slot</label><select id="mTime" required><option>10:00 — Morning Pour</option><option>16:00 — Afternoon</option><option>19:30 — Vinyl Session</option><option>21:00 — Late Night</option></select></div>
+        <button type="submit" class="booking-btn">Confirm Reservation</button>
+        <div class="ticket" id="mTicket"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sig-band">
+    <svg class="sig-arc" viewBox="0 0 1200 320" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 120 C260 -30, 560 40, 1080 260" stroke="#d6a88c" stroke-width="3" opacity=".65"/>
+    </svg>
+    <div class="sig-left">
+      <h2>Find Your<br>Signature<br>Cup Now</h2>
+      <a href="#reserve" class="order-badge" style="position:relative;left:auto;bottom:auto;margin-bottom:6px">
+        <svg viewBox="0 0 120 120" fill="#b23d1e" aria-hidden="true"><path d="M60 4 C68 4 71 12 78 14 C86 16 93 10 99 16 C105 22 99 29 102 37 C104 44 114 47 114 55 C114 63 106 67 104 75 C102 83 108 90 102 96 C96 102 89 96 81 99 C74 101 71 111 63 111 C55 111 51 103 43 101 C35 99 28 105 22 99 C16 93 22 86 19 78 C17 71 7 68 7 60 C7 52 15 48 17 40 C19 32 13 25 19 19 C25 13 32 19 40 16 C47 14 50 4 60 4Z"/></svg>
+        Order<br>now
+      </a>
+    </div>
+    <img class="sig-hand" src="/images/moksa/hand-mocha.webp" alt="Signature iced mocha">
+  </section>
+
+  <svg class="wave-foot" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,70 C280,25 460,-10 660,15 C880,45 1040,100 1440,55 L1440,100 L0,100 Z" fill="#361a12"/>
+  </svg>
+  <footer class="espresso-footer">
+    <div class="foot-wordmark">moksa</div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#collection">Collection</a>
+        <a href="#moments">Guests</a>
+        <a href="#reserve">Visit</a>
+      </div>
+      <div class="foot-col">
+        <a href="#reserve">Reservations</a>
+        <a href="#reserve">Private Events</a>
+      </div>
+      <div class="foot-col" style="text-align:right">
+        <span>&copy; MOKSA Coffee House. All rights reserved.</span>
+      </div>
+    </div>
+    <div class="bean-pile">
+      <a class="bean" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" style="left:16%;top:12px;transform:rotate(-52deg)">TikTok</a>
+      <a class="bean" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" style="left:36%;top:10px;transform:rotate(14deg)">LinkedIn</a>
+      <a class="bean" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" style="left:2%;top:72px;transform:rotate(-20deg)">Instagram</a>
+      <a class="bean" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" style="left:28%;top:76px;transform:rotate(0deg)">Facebook</a>
+      <a class="bean" href="https://wa.me/918787702911" target="_blank" rel="noopener noreferrer" style="left:58%;top:72px;transform:rotate(24deg)">Youtube</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis({ duration: 0.75, wheelMultiplier: 1.2, smoothWheel: true });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          lenis.scrollTo(id);
+        }
+      });
+    });
+
+    function bookMoksa(e) {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const room = document.getElementById('mRoom').value;
+      const date = document.getElementById('mDate').value;
+      const time = document.getElementById('mTime').value;
+      const ref = 'MK-' + Math.floor(1000 + Math.random() * 9000);
+      const t = document.getElementById('mTicket');
+      t.innerHTML = `<b>Booking Confirmed · ${ref}</b>${name} — ${room} on ${date} (${time}).`;
+      t.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

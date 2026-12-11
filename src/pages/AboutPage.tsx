@@ -1,14 +1,15 @@
 import React from 'react'
 import { About } from '../components/About'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { NortheastMapBackdrop } from '../components/NortheastMapBackdrop'
+import { BTN } from '../components/ui'
 
 export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-canvas text-ink">
       {/* ─── Pallet Ross style About Hero ─── */}
-      <section className="relative overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-12 text-center">
+      <section className="relative overflow-hidden pt-32 pb-10 sm:pt-36 sm:pb-12 text-center">
         {/* Big architectural grid lines only in the About hero */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.06] dark:opacity-[0.08]"
@@ -44,18 +45,14 @@ export const AboutPage: React.FC = () => {
             that feel unmistakable.
           </p>
 
-          <div className="mt-5 flex items-center justify-center gap-3">
-            <Link
-              to="/contact"
-              className="rounded-full bg-ink px-6 py-2.5 text-xs font-semibold text-canvas transition-opacity hover:opacity-90"
-            >
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/contact" className={BTN.primary}>
               Start a Project
+              <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5]" />
             </Link>
-            <Link
-              to="/work"
-              className="rounded-full border border-line/20 bg-surface px-6 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-line/40"
-            >
+            <Link to="/work" className={BTN.ghost}>
               Read more
+              <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
             </Link>
           </div>
         </div>

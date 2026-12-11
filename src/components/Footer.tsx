@@ -1,6 +1,6 @@
 import React from 'react'
-import { ArrowUp, ArrowUpRight, MapPin, Check } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { ArrowUp, MapPin, Check } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { NortheastMapBackdrop } from './NortheastMapBackdrop'
 
 const HAIRLINE = 'border-line/15'
@@ -23,8 +23,6 @@ const BUILD_ITEMS: [string, string][] = [
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear()
-  const { pathname } = useLocation()
-  const showProjectCta = pathname !== '/contact'
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -32,28 +30,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="relative overflow-hidden bg-canvas text-ink" aria-label="Site footer">
-      <NortheastMapBackdrop className="top-1/2 right-[-2%] w-[52%] max-w-[560px] -translate-y-1/2 !opacity-[0.22] dark:!opacity-[0.26]" />
-      {showProjectCta && (
-        <div className="relative z-10 border-t border-line/15">
-          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-brand">
-                Start a conversation
-              </span>
-              <h3 className="mt-2 text-[clamp(1.6rem,3.4vw,2.5rem)] font-bold tracking-[-0.03em] text-ink">
-                Have a project in mind? Let&apos;s talk.
-              </h3>
-            </div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-canvas transition-colors duration-300 hover:bg-transparent hover:text-ink"
-            >
-              Let&apos;s talk
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </div>
-      )}
+      <NortheastMapBackdrop className="top-8 right-[-10%] w-[92%] max-w-[560px] sm:top-1/2 sm:right-[-2%] sm:w-[52%] sm:-translate-y-1/2 !opacity-[0.12] sm:!opacity-[0.22] dark:!opacity-[0.16] dark:sm:!opacity-[0.26]" />
       {/* ─── Information cells ─── */}
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 pb-8 sm:px-6 lg:px-8">
         <div className={`grid gap-px border bg-line/15 md:grid-cols-12 ${HAIRLINE}`}>

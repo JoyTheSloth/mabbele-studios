@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Send, Check, AlertCircle, Copy, ArrowUpRight, Phone } from 'lucide-react'
+import { Send, Check, AlertCircle, Copy, ArrowUpRight, Phone, ChevronDown } from 'lucide-react'
 import { MeetScheduler, type Meeting } from './MeetScheduler'
 import { NortheastMapBackdrop } from './NortheastMapBackdrop'
 
@@ -29,12 +29,51 @@ const FIELD_BASE =
   'w-full border bg-surface px-4 py-3 text-sm text-ink placeholder-muted/50 transition-colors focus:outline-none focus:border-brand'
 const LABEL = 'mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink'
 
+const PROJECT_INQUIRY_GROUPS = [
+  {
+    label: 'General',
+    options: ['General Inquiry', 'Website', 'Application'],
+  },
+  {
+    label: 'Part 01 — Websites',
+    options: [
+      'Custom-coded websites',
+      'Café & restaurant pages',
+      'Clinic & physician booking',
+      'Salon & beauty parlour',
+      'Menu cards',
+    ],
+  },
+  {
+    label: 'Part 02 — Systems',
+    options: [
+      'School ERP',
+      'Custom admin panels',
+      'Restaurant management',
+      'QR menus & online orders',
+      'Booking systems',
+    ],
+  },
+  {
+    label: 'Part 03 — Brand & support',
+    options: [
+      'Startup brand kit',
+      'Posters & visiting cards',
+      'Campaign pages',
+      'WhatsApp client support',
+      'Local business support',
+    ],
+  },
+] as const
+
+const ALL_INQUIRY_OPTIONS: string[] = PROJECT_INQUIRY_GROUPS.flatMap((g) => [...g.options])
+
 export const Contact: React.FC<ContactProps> = ({ initialService }) => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    projectType: initialService || 'General enquiry',
+    projectType: initialService || 'General Inquiry',
     description: '',
   })
 
@@ -170,6 +209,7 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
               ['Name', formData.name],
               ['Phone', formData.phone || '—'],
               ['Email', formData.email],
+              ['Project Inquiry', formData.projectType],
               ['Brief', formData.description],
               ['Meeting', formatMeeting(meeting) || '—'],
             ].map(([label, value], i, arr) => (
@@ -291,6 +331,37 @@ export const Contact: React.FC<ContactProps> = ({ initialService }) => {
                       className={`${FIELD_BASE} ${errors.email ? 'border-red-500' : HAIRLINE}`}
                     />
                     {errorText('email-error', errors.email)}
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="projectType" className={LABEL}>
+                    Project Inquiry <span className="text-gold">*</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="projectType"
+                      value={formData.projectType}
+                      onChange={(e) => updateField('projectType', e.target.value)}
+                      className={`${FIELD_BASE} ${HAIRLINE} appearance-none cursor-pointer pr-10`}
+                    >
+                      {!ALL_INQUIRY_OPTIONS.includes(formData.projectType) && (
+                        <option value={formData.projectType}>{formData.projectType}</option>
+                      )}
+                      {PROJECT_INQUIRY_GROUPS.map((group) => (
+                        <optgroup key={group.label} label={group.label}>
+                          {group.options.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
 

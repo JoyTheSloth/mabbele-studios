@@ -84,7 +84,7 @@ export const About: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false }
   return (
     <section 
       id="about" 
-      className="relative pt-28 sm:pt-32 pb-20 bg-canvas border-t border-line/8 overflow-hidden text-ink"
+      className={`relative ${hideHeader ? 'pt-12 sm:pt-14' : 'pt-28 sm:pt-32'} pb-20 bg-canvas border-t border-line/8 overflow-hidden text-ink`}
       aria-label="About Mabbelle Studios"
     >
       {/* Editorial grid lines background */}
@@ -114,8 +114,24 @@ export const About: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false }
         </div>
         )}
 
+        {hideHeader && (
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="block font-mono text-xs uppercase tracking-[0.2em] text-brand font-bold mb-2">
+                [ 01 — WHO WE ARE &amp; WHAT WE DO ]
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-[-0.03em] leading-tight text-ink">
+                Modern Websites &amp; Custom Systems.
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-muted uppercase tracking-wider">
+              Imphal, Manipur · Northeast India
+            </span>
+          </div>
+        )}
+
         {/* ─── Dual-Column Narrative: Real People + Practical Systems ─── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-12 border-t border-line/15 mb-28 md:mb-36">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-8 sm:pt-10 border-t border-line/15 mb-28 md:mb-36">
           <div className="lg:col-span-5 font-mono text-xs text-muted uppercase tracking-wider space-y-4">
             <div className="flex items-center gap-2">
               <span className="text-gold-bright font-bold">[ OUR PURPOSE ]</span>
